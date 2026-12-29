@@ -106,7 +106,7 @@ CREATE TABLE IF NOT EXISTS public.subscription_plans (
   name text NOT NULL,
   description text NOT NULL,
   price_minor bigint CHECK (price_minor IS NULL OR price_minor >= 0),
-  currency char(3),
+  currency text,
   billing_interval text NOT NULL DEFAULT 'none'
     CHECK (billing_interval IN ('none', 'month', 'year', 'custom')),
   is_active boolean NOT NULL DEFAULT true,
@@ -150,7 +150,7 @@ CREATE TABLE IF NOT EXISTS public.payment_transactions (
   provider text NOT NULL CHECK (provider IN ('stripe', 'paypal', 'other')),
   provider_payment_ref text,
   amount_minor bigint NOT NULL CHECK (amount_minor >= 0),
-  currency char(3) NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
+  currency text NOT NULL CHECK (currency ~ '^[A-Z]{3}$'),
   status text NOT NULL DEFAULT 'created'
     CHECK (status IN ('created', 'pending', 'succeeded', 'failed', 'refunded', 'cancelled')),
   created_at timestamptz NOT NULL DEFAULT now(),
