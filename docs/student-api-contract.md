@@ -56,3 +56,17 @@ All SQL must use parameterized statements. Every student query must include an o
 - Do not modify `neon_auth`, auth settings, production, or production data.
 - Do not connect the static dashboard to these endpoints until the negative cross-user tests pass.
 - Deployment, production changes, permissions, and PR merge remain approval-gated.
+
+
+## Community and subscription routes (source added; not deployed)
+- `GET /api/events`: published upcoming events.
+- `POST /api/me/event-registrations`: authenticated registration with capacity check under a row lock.
+- `GET /api/opportunities?type=...`: published job, volunteer, training, or scholarship records.
+- `GET /api/community/posts`: published/moderated posts.
+- `POST /api/me/community-posts`: submit for moderation (not published immediately).
+- `GET /api/study-buddies`: opt-in profiles only; omits email.
+- `PUT /api/me/study-buddy-profile`: update own profile only.
+- `POST /api/me/study-buddy-requests`: send a request only to an opted-in visible profile.
+- `GET /api/plans`, `GET /api/me/subscription`: plan catalogue and subscription state.
+
+Schema source: `database/migrations/20261229_community_opportunities_subscriptions.sql`. Migration is not applied. Routes are not deployed or integration-tested. Payment checkout and entitlement activation are intentionally not implemented pending provider selection and verified webhook design.
