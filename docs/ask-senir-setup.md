@@ -3,15 +3,19 @@
 ## ما أصبح موجوداً في الكود
 - واجهة محادثة في `ai.html`.
 - نقطة API على `/api/ask-senir` داخل `functions/api/ask-senir.js`.
-- التحقق من جلسة Neon Better Auth قبل عرض النماذج أو إرسال أي سؤال.
+- استخراج JWT قصير العمر من Neon Better Auth في المتصفح وإرساله في Authorization Bearer.
+- التحقق من توقيع JWT عبر مفاتيح JWKS قبل عرض النماذج أو إرسال أي سؤال.
 - قراءة قائمة النماذج المفعّلة من Neon AI Gateway في كل طلب؛ لا يوجد مفتاح API في المتصفح.
 - حد أقصى 12 رسالة في الطلب، و4,000 حرف لكل رسالة.
 
 ## متغيرات بيئة Cloudflare Pages المطلوبة
-أضف المتغيرين التاليين في إعدادات المشروع، ضمن **Settings → Variables and Secrets**، لكل من Preview وProduction حسب البيئة:
+أضف متغيرات Gateway التالية في إعدادات المشروع، ضمن **Settings → Variables and Secrets**، لكل من Preview وProduction حسب البيئة:
 
 - `NEON_AI_GATEWAY_BASE_URL`: عنوان Gateway الخاص بفرع Neon، دون `/v1` أو أي مسار إضافي.
 - `NEON_AI_GATEWAY_TOKEN`: رمز Neon credential الخاص بالفرع، ويُحفظ كـ Secret.
+
+اختياري:
+- `NEON_AUTH_JWKS_URL`: رابط JWKS إذا لم يكن مسار `/api/auth/jwks` الافتراضي متاحاً.
 
 لا تضع الرمز في GitHub أو ملفات HTML أو JavaScript التي تُرسل إلى المتصفح.
 
@@ -30,7 +34,8 @@
 5. تحقق من سجلات Cloudflare Pages Function عند حدوث أي خطأ.
 
 ## ملاحظات أمان
-- نقطة API تتحقق من جلسة Neon Better Auth عبر عنوان المصادقة الموجود حالياً في `auth.html`.
+- صفحة المساعد تستخدم `createAuthClient` مع `credentials: include` وتطلب JWT قصير العمر من الجلسة.
+- نقطة API تتحقق من توقيع JWT باستخدام Ed25519 وJWKS، وتتحقق من `issuer` ووقت انتهاء الصلاحية.
 - لا ترسل أسماء المرضى أو بياناتهم الشخصية أو معلومات صحية تعريفية.
 - لا توجد حالياً قاعدة بيانات لحفظ سجل المحادثة؛ السجل يبقى في صفحة المتصفح فقط.
 - لم تُفعّل فوترة AI Gateway ولم يُنشر التغيير على موقع الإنتاج.
