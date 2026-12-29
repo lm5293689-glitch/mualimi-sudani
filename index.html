@@ -1,33 +1,36 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>معلمي السوداني</title><style>
 :root{--n:#073b68;--t:#087e91;--p:#f4f7fb;--m:#68798a}*{box-sizing:border-box}body{margin:0;background:var(--p);color:#19324b;font-family:Arial,Tahoma,sans-serif;line-height:1.7}a{text-decoration:none;color:inherit}header,footer{background:var(--n);color:white;padding:15px 4%}header{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{display:flex;gap:12px;flex-wrap:wrap}nav a{color:white;font-size:13px}.hero{background:linear-gradient(120deg,var(--n),var(--t));color:white;text-align:center;padding:30px 15px}.hero h1{margin:0}.hero input{width:min(560px,95%);padding:13px;border:0;border-radius:9px;font:inherit;margin-top:12px}.wrap{max-width:1250px;margin:auto;padding:25px 15px}.section{margin-bottom:32px}.section h2{color:var(--n);font-size:22px;margin:0 0 12px}.muted{color:var(--m);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.card{display:block;background:white;border:1px solid #e2eaf0;border-radius:13px;padding:13px;min-width:0;box-shadow:0 3px 12px #173b580a}.card h3{color:var(--n);font-size:15px;margin:5px 0}.card p{color:var(--m);font-size:12px;margin:0}.emoji{font-size:24px}.small{color:var(--t);font-size:10px}.year{margin:16px 0 22px}.year h3{color:var(--n)}.semester{margin:10px 0}.semester h4{margin:0 0 8px;color:#536b7e}.note{background:#e8f4f7;padding:14px;border-radius:10px;margin-top:16px}@media(max-width:680px){header{justify-content:center;text-align:center}nav{justify-content:center}.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.card{padding:8px 6px}.card h3{font-size:11px;line-height:1.4}.card p{font-size:9px}.emoji{font-size:19px}}@media(max-width:350px){.card h3{font-size:10px}}
 </style></head><body><header><b>🎓 معلمي السوداني</b><nav><a href="#pre">Preclinical</a><a href="#clinical">Clerkship</a><a href="#specialties">التخصصات</a><a href="#services">الخدمات</a><a href="auth.html">حساب الطالب</a></nav></header><section class="hero"><h1>بوابتك المتكاملة للتعليم الطبي</h1><p>التعليم الطبي والمجتمع والتطوير المهني في مكان واحد</p><input id="search" placeholder="ابحث عن مادة أو تخصص أو خدمة..."></section><main class="wrap">
-<section class="section" id="pre"><h2>📚 Preclinical · السنوات الأساسية</h2><p class="muted">ثلاث سنوات؛ في كل سنة سمستران، وفي كل سمستر أربعة كورسات.</p><div id="preRoot"></div></section>
-<section class="section" id="clinical"><h2>🩺 Clinical Clerkship · السنوات السريرية</h2><p class="muted">كل فرع سريري مستقل في السنوات الرابعة والخامسة والسادسة.</p><div id="clinicalRoot"></div></section>
-<section class="section" id="specialties"><h2>🧬 التخصصات الطبية · Part 1 وPart 2</h2><div class="grid" id="specRoot"></div></section>
-<section class="section" id="extras"><h2>📚 المكتبات والتطوير المهني</h2><div class="grid" id="extraRoot"></div></section>
+<section class="section" id="primary"><h2>الأقسام الرئيسية</h2><p class="muted">اختر المرحلة أو الخدمة الأكاديمية التي تريدها.</p><div class="grid" id="primaryRoot"></div></section>
 <section class="section" id="services"><h2>🌐 بقية خدمات معلمي</h2><div class="grid" id="serviceRoot"></div></section>
 <div class="note"><b>ملاحظة:</b> هذا تصنيف تنظيمي قابل للتعديل حسب الخطة الرسمية لكل كلية. لا تمثل أسماء المواد أو توزيعها منهجاً رسمياً موحداً.</div></main><footer>© 2026 معلمي السوداني · منصة تعليمية ومهنية للطلاب والأطباء</footer>
 <script>
-const data=[
-[['Anatomy','Histology','Embryology','Medical Terminology'],['Physiology','Biochemistry','Cell Biology','Medical Physics']],
-[['Microbiology','Immunology','Parasitology','Basic Pathology'],['Systemic Pathology','Pharmacology','Genetics','Clinical Skills']],
-[['Community Medicine','Epidemiology','Biostatistics','Medical Ethics'],['Forensic Medicine','Clinical Pharmacology','Research Methods','Introduction to Medicine']]
+function card(icon,title,desc,url){return '<a class="card searchable" href="'+url+'"><div class="emoji">'+icon+'</div><h3>'+title+'</h3><p>'+desc+'</p></a>'}
+const primary=[
+['📘','Preclinical','السنوات الأولى والثانية والثالثة · السمسترات والمواد','preclinical.html'],
+['🩺','Clinical Clerkship','السنوات السريرية · سمسترات ومواد دون تكرار','clerkship.html'],
+['🧬','التخصصات الطبية','كل تخصص مع Part 1 وPart 2','specialty.html'],
+['📚','المكتبات','مكتبات الكتب والمراجع والمصادر','library.html'],
+['🌍','الزمالات الأجنبية','الزمالات والامتحانات المهنية الأمريكية والبريطانية','fellowships.html'],
+['🤝','زميل دراسة','ابحث عن شريك مذاكرة وتواصل معه','community.html#study-buddy'],
+['🎓','الكورسات الطبية','كورسات أكاديمية وسريرية','services.html#courses'],
+['🏛️','صورة من جامعتك','شارك صورة جامعتك وذكرياتك الجامعية','community.html#university-gallery']
 ];
-const branches=[['Medicine','الطب الباطني','🩺'],['Surgery','الجراحة العامة','🏥'],['Paediatrics','طب الأطفال','🧒'],['Obstetrics & Gynaecology','التوليد وأمراض النساء','🤰'],['Orthopaedics','جراحة العظام','🦴'],['Psychiatry','الطب النفسي','🧠'],['Emergency Medicine','طب الطوارئ','🚑'],['Family Medicine','طب الأسرة','🏡'],['Community Medicine','طب المجتمع','🌍'],['Ophthalmology','طب العيون','👁️'],['ENT','الأنف والأذن والحنجرة','👂'],['Dermatology','الأمراض الجلدية','🧴'],['Anaesthesia','التخدير','💉'],['Radiology','الأشعة','🩻'],['Urology','المسالك البولية','🩺'],['Neurosurgery','جراحة المخ والأعصاب','🧠'],['Cardiothoracic Surgery','جراحة القلب والصدر','❤️'],['Plastic Surgery','جراحة التجميل','🩹'],['Vascular Surgery','جراحة الأوعية','🩸'],['Oncology','الأورام','🎗️'],['Geriatrics','طب المسنين','👴'],['Rehabilitation Medicine','الطب الطبيعي والتأهيل','♿'],['Palliative Medicine','الرعاية التلطيفية','🌿'],['Pathology','علم الأمراض','🔬']];
-const specialties=[['Internal Medicine','الطب الباطني'],['General Surgery','الجراحة العامة'],['Paediatrics','طب الأطفال'],['Obstetrics & Gynaecology','التوليد وأمراض النساء'],['Orthopaedics','جراحة العظام'],['Psychiatry','الطب النفسي'],['Emergency Medicine','طب الطوارئ'],['Family Medicine','طب الأسرة'],['Community Medicine','طب المجتمع'],['Ophthalmology','طب العيون'],['ENT','الأنف والأذن والحنجرة'],['Dermatology','الأمراض الجلدية'],['Anaesthesia','التخدير'],['Radiology','الأشعة'],['Urology','المسالك البولية'],['Neurosurgery','جراحة المخ والأعصاب'],['Cardiology','أمراض القلب'],['Neurology','طب الأعصاب'],['Nephrology','أمراض الكلى'],['Respiratory Medicine','أمراض الصدر'],['Gastroenterology','الجهاز الهضمي'],['Endocrinology','الغدد الصماء'],['Oncology','الأورام'],['Pathology','علم الأمراض'],['Clinical Pharmacology','علم الأدوية السريري'],['Public Health','الصحة العامة'],['Haematology','أمراض الدم'],['Infectious Diseases','الأمراض المعدية']];
-function card(icon,title,desc,url,tag=''){return '<a class="card searchable" href="'+url+'"><div class="emoji">'+icon+'</div><h3>'+title+'</h3><p>'+desc+'</p><span class="small">'+tag+'</span></a>'}
-data.forEach((year,y)=>{let h='<div class="year"><h3>السنة '+['الأولى','الثانية','الثالثة'][y]+'</h3>';year.forEach((sem,s)=>{h+='<div class="semester"><h4>Semester '+(s+1)+'</h4><div class="grid">';sem.forEach((c,i)=>h+=card('📘',c,'الكورس '+(i+1),'academic.html?stage=preclinical&year='+(y+1)+'&semester='+(s+1)+'&course='+encodeURIComponent(c),'المراجع والملخصات والامتحانات وOSCE والصوتيات'));h+='</div></div>'});document.getElementById('preRoot').insertAdjacentHTML('beforeend',h+'</div>')});
-[4,5,6].forEach(y=>{let h='<div class="year"><h3>السنة '+['','','','', 'الرابعة','الخامسة','السادسة'][y]+'</h3><div class="grid">';branches.forEach(b=>h+=card(b[2],b[0],b[1],'academic.html?stage=clerkship&year='+y+'&course='+encodeURIComponent(b[0]),'Clinical Clerkship'));document.getElementById('clinicalRoot').insertAdjacentHTML('beforeend',h+'</div></div>')});
-document.getElementById('specRoot').innerHTML=specialties.map(s=>card('🩺',s[0],s[1],'specialty.html?specialty='+encodeURIComponent(s[0]),'Part 1 · Part 2')).join('');
-const extras=[
-['📚','المكتبات الطبية','مكتبات الكتب والمراجع والمصادر حسب التخصص','library.html'],
+document.getElementById('primaryRoot').innerHTML=primary.map(x=>card(...x)).join('');
+const services=[
+['💬','المنتدى','نقاشات علمية ومجتمعية','community.html#forum'],
+['📅','الورش والفعاليات','ورش ومؤتمرات وتسجيل','community.html#events'],
+['📰','المجلات الطبية','مجلات وأبحاث ودوريات','services.html#journals'],
+['🎓','التسجيل للدراسات العليا','برامج الدراسات العليا','services.html#postgraduate'],
+['🤖','اسأل سنير','المساعد الطبي التعليمي','ai.html'],
+['❓','الاستفسارات','الدعم والأسئلة','services.html#inquiries'],
+['📖','التجارب والمواقف','خبرات تعليمية ومهنية','services.html#stories'],
+['💼','فرص العمل','وظائف وتدريب','career.html#jobs'],
+['💚','التطوع','مبادرات وحملات','career.html#volunteer'],
+['📢','إعلانات المجالس الطبية','إعلانات موثقة','community.html#official'],
 ['🏷️','عروض التخفيضات','كوبونات وعروض الاشتراكات والكورسات','offers.html'],
-['🎓','الزمالات الطبية','الأمريكية والبريطانية ومسارات التحضير','fellowships.html'],
-['💳','الاشتراكات والدفع','الخطة المجانية وPlus والمؤسسية','plans.html'],
-['🛠️','واجهة المشرف','إدارة محتوى المنصة والعروض والمكتبات والاشتراكات (معاينة)','admin.html']
+['💳','الاشتراكات والدفع','الخطة المجانية والخطط المدفوعة','plans.html']
 ];
-document.getElementById('extraRoot').innerHTML=extras.map(s=>card(s[0],s[1],s[2],s[3])).join('');
-const services=[['🎓','الزمالات والامتحانات المهنية','USMLE · الزمالات البريطانية','fellowships.html'],['💬','المنتدى','نقاشات علمية','community.html#forum'],['📅','الورش والفعاليات','ورش ومؤتمرات وتسجيل','community.html#events'],['📰','المجلات الطبية','مجلات وأبحاث ودوريات','services.html#journals'],['🎓','التسجيل للدراسات العليا','برامج الدراسات العليا','services.html#postgraduate'],['🤖','اسأل سنير','اسأل سنير','ai.html'],['🧑‍⚕️','الكورسات الطبية','دورات سريرية وأكاديمية','services.html#courses'],['❓','الاستفسارات','الدعم والأسئلة','services.html#inquiries'],['📖','التجارب والمواقف','خبرات تعليمية ومهنية','services.html#stories'],['🤝','زميل دراسة','شريك مذاكرة','community.html#study-buddy'],['💼','فرص العمل','وظائف وتدريب','career.html#jobs'],['💚','التطوع','مبادرات وحملات','career.html#volunteer'],['📢','إعلانات المجالس الطبية','إعلانات موثقة','community.html#official']];
-document.getElementById('serviceRoot').innerHTML=services.map(s=>card(s[0],s[1],s[2],s[3])).join('');
+document.getElementById('serviceRoot').innerHTML=services.map(x=>card(...x)).join('');
 document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.toLowerCase();document.querySelectorAll('.searchable').forEach(c=>c.hidden=!c.textContent.toLowerCase().includes(q))});
 </script></body></html>
