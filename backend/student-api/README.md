@@ -61,7 +61,7 @@ The API source now includes authenticated routes for:
 - `POST /api/me/study-buddy-requests` — request contact with a visible study-buddy profile.
 - `GET /api/plans` and `GET /api/me/subscription` — plan catalogue and current subscription status.
 
-These routes depend on `database/migrations/20261229_community_opportunities_subscriptions.sql`, which has NOT been applied to Neon. The API has NOT been deployed or integration-tested. Do not deploy until migration review, profile provisioning, runtime tests, and authorization tests are complete.
+These routes depend on `database/migrations/20261229_community_opportunities_subscriptions.sql`, applied successfully to the isolated Neon development branch `student-onboarding-dev` (`br-still-river-bocsy20e`) on 2026-12-29. It has NOT been applied to production. The API has NOT been deployed or integration-tested. Do not deploy until migration review, profile provisioning, runtime tests, and authorization tests are complete.
 
 Paid checkout is intentionally absent. Paid plan prices remain unset; payment rows contain provider references only. Never store card data or activate paid entitlements from client redirects.
 
