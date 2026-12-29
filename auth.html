@@ -113,11 +113,10 @@ async function refreshSession() {
     const session = result?.data?.session;
     const user = result?.data?.user || session?.user;
     if (user) {
-      accountBox.style.display = "block";
-      accountEmail.textContent = user.email || user.name || "تم تسجيل الدخول";
-      form.style.display = "none";
-      document.querySelector(".tabs").style.display = "none";
-      showMessage("تم التحقق من جلسة الدخول بنجاح.", "success");
+      // Replace the login page in browser history so returning from platform sections
+      // does not send an already signed-in student back to the login screen.
+      window.location.replace("index.html");
+      return;
     }
   } catch (error) {
     console.error("Session check failed", error);
