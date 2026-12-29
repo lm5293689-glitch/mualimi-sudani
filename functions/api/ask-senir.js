@@ -4,6 +4,7 @@ const json = (data, status = 200) => new Response(JSON.stringify(data), {
 });
 
 const AUTH_BASE = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const AUTH_JWKS = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth/.well-known/jwks.json";
 const AUTH_ISSUER = new URL(AUTH_BASE).origin;
 let jwksCache = null;
 let jwksFetchedAt = 0;
@@ -17,7 +18,7 @@ function base64urlBytes(value) {
 async function getJwks(env) {
   const now = Date.now();
   if (jwksCache && now - jwksFetchedAt < 5 * 60 * 1000) return jwksCache;
-  const url = env.NEON_AUTH_JWKS_URL || AUTH_BASE.replace(/\/$/, "") + "/api/auth/jwks";
+  const url = env.NEON_AUTH_JWKS_URL || AUTH_JWKS;
   const response = await fetch(url, { headers: { Accept: "application/json" } });
   if (!response.ok) throw new Error("JWKS_UNAVAILABLE");
   jwksCache = await response.json();
