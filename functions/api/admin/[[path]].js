@@ -20,7 +20,7 @@ export async function onRequest(context) {
   } catch {
     return Response.json({ error: "Admin API configuration is invalid." }, { status: 503 });
   }
-  if (base.protocol !== "https:" || !base.hostname.endsWith(".compute.aws.neon.tech")) {
+  if (base.protocol !== "https:" || (!base.hostname.includes(".compute.") || !base.hostname.endsWith(".aws.neon.tech"))) {
     return Response.json({ error: "Admin API must use the trusted Neon HTTPS Function URL." }, { status: 503 });
   }
 
