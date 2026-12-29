@@ -21,6 +21,12 @@
 
 ## تفعيل Neon AI Gateway
 المشروع الحالي في منطقة `aws-us-east-2`، وهي من المناطق المدعومة. بوابة الذكاء الاصطناعي مفعّلة بالفعل على فرعي `student-onboarding-dev` و`production`، لكن يجب التحقق من الرصيد والنماذج المتاحة قبل الاستخدام.
+
+عناوين Gateway التي تحققت منها:
+- Preview / `student-onboarding-dev`: `https://br-still-river-bocsy20e-api.ai.c-11.us-east-2.aws.neon.tech`
+- Production: `https://br-falling-brook-booykqwn-api.ai.c-11.us-east-2.aws.neon.tech`
+
+صفحة المساعد الحالية تستخدم Neon Auth الخاص بفرع الإنتاج؛ لذلك يجب أن يتطابق JWT مع مفاتيح JWKS الخاصة بفرع الإنتاج.
 1. افتح مشروع `my-neon-project` واختر فرع التطوير `student-onboarding-dev`.
 2. راجع صفحة AI Gateway وتحقق من النماذج المتاحة والرصيد.
 3. تفعيل النماذج يتطلب شراء رصيد مسبقاً؛ لا يتم ذلك تلقائياً ضمن هذا التغيير.
