@@ -68,3 +68,17 @@ Paid checkout is intentionally absent. Paid plan prices remain unset; payment ro
 
 ## First-login profile provisioning
 `POST /api/me/profile` accepts only a display name. The API derives `auth_user_id` from the verified JWT subject, hard-codes the new role to `student`, and uses `ON CONFLICT DO NOTHING` so an existing role/profile is never overwritten. The browser cannot submit a profile ID or role. This inserts into `public.app_profiles` only; it does not modify Better Auth configuration or `neon_auth`. The endpoint is still untested and not deployed.
+
+## Admin API (development only)
+The same Neon Function now includes a server-authorized `/api/admin/*` route group. Each request verifies the Managed Auth JWT, then reads the global role and banned state from `neon_auth.user`; it does not rely on an `app_profiles` row for the administrator. The browser cannot submit a role or identity to authorize itself.
+
+Implemented routes:
+- Overview counters: `GET /api/admin/overview`.
+- Content taxonomy and academic data: categories, subjects, learning content, and exam questions (create/list/update/delete where supported).
+- Community operations: events, opportunities, forum moderation, and support-ticket response/status.
+- Subscription administration: plan catalogue and price/active-state edits; payment transactions are read-only.
+- Every mutation uses a fixed route/table allowlist and parameterized SQL. Paid entitlements are not activated by admin browser requests; payment provider webhook verification is still required.
+
+The Pages same-origin proxy is `functions/api/admin/[[path]].js`. Set the Cloudflare Pages environment variable `NEON_API_URL` to the deployed Neon Function invocation URL before using it. It returns 503 while unset. No Neon Function is deployed on the development branch yet, so the API and dashboard integration are source-complete but not live.
+
+The designated admin account was also assigned the `admin` role on the isolated development branch and verified there. Production role assignment remains separately verified. Do not copy the production database URL or credentials into Git.
