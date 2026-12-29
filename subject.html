@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b68">
+<title>المادة | معلمي السوداني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#f4f7fb;color:#19324b;line-height:1.7}
+header{background:#073b68;color:#fff;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}
+.logo{font-size:21px;font-weight:bold}
+.hero{background:linear-gradient(135deg,#073b68,#087e91);color:#fff;text-align:center;padding:42px 16px}
+.hero h1{margin:0 0 8px;font-size:30px}
+.hero p{margin:0}
+.container{max-width:1100px;margin:auto;padding:28px 16px}
+.back{display:inline-block;color:#087e91;text-decoration:none;font-weight:bold;margin-bottom:18px}
+h2{color:#073b68;margin:12px 0 18px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.card{background:#fff;border:1px solid #e3ebf1;border-radius:13px;padding:19px 14px;box-shadow:0 3px 14px #173b580c}
+.card .emoji{font-size:27px}
+.card h3{font-size:17px;margin:8px 0}
+.card p{color:#68798a;font-size:14px;margin:0}
+.status{display:inline-block;background:#e6f4f6;color:#087e91;padding:4px 9px;border-radius:20px;font-size:12px;margin-top:12px}
+.info{background:#fff;border-right:4px solid #087e91;padding:16px;border-radius:9px;margin-top:24px}
+footer{background:#073b68;color:#fff;text-align:center;padding:20px;margin-top:35px}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:14px 10px}.hero h1{font-size:25px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="logo">🎓 معلمي السوداني</div><a href="index.html">العودة إلى الصفحة الرئيسية ←</a></header>
+<section class="hero"><h1 id="subjectTitle">المادة الدراسية</h1><p id="subjectArabic">بوابتك لمصادر المادة التعليمية</p></section>
+<main class="container">
+<a class="back" href="index.html">← جميع المواد الدراسية</a>
+<h2>📚 محتويات المادة</h2>
+<div class="grid">
+<div class="card"><div class="emoji">📖</div><h3>الكتب والمراجع</h3><p>كتب ومراجع المادة مرتبة لتسهيل الوصول إليها.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">📝</div><h3>الملخصات</h3><p>ملخصات المحاضرات والنقاط المهمة للمراجعة.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">🎧</div><h3>المحاضرات الصوتية</h3><p>تسجيلات المحاضرات للاستماع والمراجعة.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">🎬</div><h3>المحاضرات المصورة</h3><p>شرح مرئي ودروس تعليمية للمادة.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">📄</div><h3>الامتحانات السابقة</h3><p>أسئلة وامتحانات السنوات السابقة مع إمكانية تنظيمها حسب الدرس.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">✅</div><h3>الامتحانات الإلكترونية</h3><p>اختبارات تفاعلية للتدريب وقياس مستوى التحصيل.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">🩺</div><h3>التدريب السريري وOSCE</h3><p>محطات ومهارات عملية وحالات سريرية عند توفرها.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+<div class="card"><div class="emoji">🗂️</div><h3>خطة المادة</h3><p>تنظيم الدروس والموضوعات وربطها بالمصادر والامتحانات.</p><span class="status">قسم المحتوى قيد التجهيز</span></div>
+</div>
+<div class="info"><strong>تنبيه:</strong> هذه صفحة تنظيمية أولية للمادة. لم تتم إضافة ملفات أو تسجيلات فعلية بعد، وسيظهر المحتوى هنا عند رفعه وربطه بلوحة إدارة المنصة.</div>
+</main>
+<footer>© 2026 معلمي السوداني</footer>
+<script>
+const subjects={
+'anatomy':['Anatomy','علم التشريح'],'physiology':['Physiology','علم وظائف الأعضاء'],
+'microbiology':['Microbiology','علم الأحياء الدقيقة'],'biochemistry':['Biochemistry','الكيمياء الحيوية'],
+'biostatistics':['Biostatistics','الإحصاء الحيوي'],'embryology':['Embryology','علم الأجنة'],
+'pathology':['Pathology','علم الأمراض'],'pharmacology':['Pharmacology','علم الأدوية'],
+'obstetrics':['Obstetrics','التوليد'],'gynaecology':['Gynaecology','أمراض النساء'],
+'clinical-medicine':['Clinical Medicine','الطب السريري'],'surgery':['Surgery','الجراحة'],
+'paediatrics':['Paediatrics','طب الأطفال'],'community-medicine':['Community Medicine','طب المجتمع'],
+'forensic-medicine':['Forensic Medicine','الطب الشرعي']
+};
+const key=new URLSearchParams(location.search).get('subject')||'';
+const data=subjects[key];
+if(data){document.getElementById('subjectTitle').textContent=data[0];document.getElementById('subjectArabic').textContent=data[1];document.title=data[0]+' | معلمي السوداني';}
+else{document.getElementById('subjectTitle').textContent='المادة غير محددة';document.getElementById('subjectArabic').textContent='اختر مادة من الصفحة الرئيسية.';}
+</script>
+</body>
+</html>
