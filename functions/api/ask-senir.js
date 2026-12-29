@@ -9,10 +9,10 @@ function sameOrigin(request) {
 }
 
 async function requireSession(request, env) {
-  if (!env.NEON_AUTH_URL) throw new Error("AUTH_NOT_CONFIGURED");
+  const authBase = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
   const cookie = request.headers.get("Cookie");
   if (!cookie) return false;
-  const authUrl = new URL("/api/auth/get-session", env.NEON_AUTH_URL);
+  const authUrl = new URL(authBase.replace(/\/$/, "") + "/api/auth/get-session");
   const response = await fetch(authUrl, {
     headers: { Cookie: cookie, Accept: "application/json" },
     redirect: "manual",
@@ -39,7 +39,7 @@ export async function onRequestGet({ request, env }) {
   let authenticated = false;
   try { authenticated = await requireSession(request, env); }
   catch (error) {
-    if (error.message === "AUTH_NOT_CONFIGURED") return json({ error: "لم يكتمل إعداد تسجيل الدخول على الخادم." }, 503);
+    
     return json({ error: "تعذر التحقق من جلسة الدخول." }, 502);
   }
   if (!authenticated) return json({ error: "سجّل الدخول أولاً لاستخدام اسأل سنير." }, 401);
