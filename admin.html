@@ -42,11 +42,11 @@ const auth=createAuthClient(AUTH_URL);
 const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
 function deny(text){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");show(text);}
-function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من جلسة Neon Better Auth ودور الحساب المسجل كـ admin. لم تُفعّل بعد عمليات تغيير البيانات الحساسة؛ يجب أن تمر عبر واجهة خادم تتحقق من الجلسة والصلاحية في كل طلب.";}
+function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من جلسة Neon Better Auth ودور الحساب المسجل كـ admin. حالة تأكيد البريد: "+(user.emailVerified===true?"مؤكد":"غير مؤكد")+". لم تُفعّل بعد عمليات تغيير البيانات الحساسة؛ يجب أن تمر عبر واجهة خادم تتحقق من الجلسة والصلاحية في كل طلب.";}
 async function check(){
  try{const result=await auth.getSession();const user=result?.data?.user;if(!user)return;
  if(user.role!=="admin"){deny("هذا الحساب غير مخوّل بدخول لوحة الإدارة. أرسل طلب صلاحية إلى مدير المنصة.");return;}
- if(user.emailVerified!==true){deny("تم اعتماد دور الإدارة لهذا البريد، لكن يجب تأكيد البريد الإلكتروني أولاً قبل فتح اللوحة. تحقق من رسالة التفعيل في بريدك.");return;}
+ 
  allow(user);
  }catch(e){console.error(e);deny("تعذر التحقق من الجلسة. سجّل الدخول مجدداً.");}
 }
