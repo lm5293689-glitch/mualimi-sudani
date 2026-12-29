@@ -4,4 +4,15 @@
 <section id="courses"><h2>🧑‍⚕️ الكورسات الطبية</h2><p>دورات التعليم الطبي المستمر، المهارات السريرية، البحث العلمي، الإحصاء، الإنعاش، والتطوير المهني. تعرض الجهة المنظمة والمدة والرسوم والاعتماد عند توفرها.</p><span class="tag">بوابة الكورسات</span></section>
 <section id="inquiries"><h2>❓ الاستفسارات</h2><p>قسم للأسئلة المتعلقة باستخدام المنصة والحسابات والمحتوى والاشتراكات، مع نظام تذاكر دعم عند تفعيله.</p><span class="tag">مركز المساعدة</span></section>
 <section id="stories"><h2>📖 التجارب والمواقف</h2><p>مساحة لمشاركة التجارب الدراسية والمهنية والمواقف التعليمية والدروس المستفادة، مع قواعد خصوصية واضحة وعدم نشر معلومات المرضى أو بياناتهم.</p><span class="tag">قصص وتجارب</span></section>
-</main><footer>© 2026 معلمي السوداني</footer></body></html>
+</main><footer>© 2026 معلمي السوداني</footer><script>
+(function(){
+ function showSelected(){
+  const id=location.hash.slice(1);
+  const valid=["journals","postgraduate","courses","inquiries","stories"];
+  if(!valid.includes(id))return;
+  document.querySelectorAll("main section[id]").forEach(el=>{el.hidden=el.id!==id;});
+ }
+ window.addEventListener("hashchange",showSelected);showSelected();
+})();
+</script>
+</body></html>
