@@ -36,7 +36,7 @@ export async function onRequestPost({ request }) {
       return Response.json({ authorized: false }, { status: 401, headers: { "Cache-Control": "no-store" } });
     }
     const email = String(user.email || "").toLowerCase();
-    const authorized = user.role === "admin" && email.length > 0;
+    const authorized = user.role === "admin" && email === "aloooosh.m.k@gmail.com";
     if (!authorized) {
       return Response.json({ authorized: false }, { status: 403, headers: { "Cache-Control": "no-store" } });
     }
