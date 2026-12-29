@@ -5,6 +5,7 @@ on:
     branches:
       - feat/student-onboarding-schema
       - feat/platform-expansion-v2
+      - feat/primary-navigation-hierarchy
   pull_request:
     branches:
       - main
