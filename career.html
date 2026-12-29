@@ -2,4 +2,16 @@
 <section id="jobs"><h2>💼 البحث عن عمل</h2><div class="grid"><article class="card"><h3>وظائف طبية وصحية</h3><p class="muted">طبيب عام، طبيب امتياز، مساعد طبي، صحة عامة، مكافحة العدوى، وبرامج المنظمات.</p><div class="placeholder">لا توجد وظائف منشورة ومتحقق منها حالياً. ستظهر الفرص مع الجهة والموقع ونوع العقد والراتب إن توفر وآخر موعد ورابط التقديم الرسمي.</div></article><article class="card"><h3>وظائف المنظمات والصحة العامة</h3><p class="muted">MEAL وM&E، إدارة المشاريع الصحية، التثقيف الصحي، البحث وجمع البيانات.</p><div class="placeholder">ستضاف الفرص بعد التحقق من المصدر وتاريخ صلاحية الإعلان.</div></article></div></section>
 <section id="training"><h2>🎓 التدريب والزمالات</h2><div class="grid"><article class="card"><h3>التدريب السريري</h3><p>فرص التدريب العملي والتطوير المهني.</p></article><article class="card"><h3>المنح والزمالات</h3><p>فرص الدراسة والبحث والتدريب داخل السودان وخارجه.</p></article></div></section>
 <section id="volunteer"><h2>💚 فرص التطوع</h2><div class="grid"><article class="card"><h3>الحملات الصحية</h3><p>التوعية الصحية وصحة الأم والطفل والتحصين وصحة المجتمع.</p><div class="placeholder">لا توجد فرص موثقة منشورة بعد.</div></article><article class="card"><h3>التطوع الأكاديمي والمجتمعي</h3><p>مساعدة الطلاب وتنظيم الورش وإعداد المحتوى ودعم المبادرات.</p><div class="placeholder">ستضاف المبادرات بعد اعتماد الجهة المنظمة وآلية التسجيل.</div></article></div></section>
-<section id="submit"><h2>📨 اقتراح فرصة</h2><article class="card"><form id="jobForm"><label>نوع الفرصة</label><select><option>وظيفة</option><option>تطوع</option><option>تدريب أو زمالة</option><option>منحة</option></select><label>رابط الإعلان الرسمي</label><input type="url" placeholder="https://"><label>ملاحظات</label><textarea rows="3" placeholder="الجهة والتفاصيل"></textarea><button class="btn">معاينة الإرسال</button><p id="jobMsg" class="muted">النموذج تجريبي ولا يرسل أو يحفظ البيانات حالياً.</p></form></article></section></main><footer>© 2026 معلمي السوداني</footer><script>document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('jobMsg').textContent='تم فحص النموذج محلياً فقط؛ لم يتم إرسال البيانات أو حفظها.'})</script></body></html>
+<section id="submit"><h2>📨 اقتراح فرصة</h2><article class="card"><form id="jobForm"><label>نوع الفرصة</label><select><option>وظيفة</option><option>تطوع</option><option>تدريب أو زمالة</option><option>منحة</option></select><label>رابط الإعلان الرسمي</label><input type="url" placeholder="https://"><label>ملاحظات</label><textarea rows="3" placeholder="الجهة والتفاصيل"></textarea><button class="btn">معاينة الإرسال</button><p id="jobMsg" class="muted">النموذج تجريبي ولا يرسل أو يحفظ البيانات حالياً.</p></form></article></section></main><footer>© 2026 معلمي السوداني</footer><script>document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('jobMsg').textContent='تم فحص النموذج محلياً فقط؛ لم يتم إرسال البيانات أو حفظها.'})</script><script>
+(function(){
+ function showSelected(){
+  const id=location.hash.slice(1);
+  const valid=["jobs","training","volunteer","submit"];
+  if(!valid.includes(id))return;
+  document.querySelectorAll("main section[id]").forEach(el=>{el.hidden=el.id!==id;});
+  const nav=document.querySelector("main>.nav");if(nav)nav.hidden=true;
+ }
+ window.addEventListener("hashchange",showSelected);showSelected();
+})();
+</script>
+</body></html>
