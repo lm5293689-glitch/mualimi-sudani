@@ -35,7 +35,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="logo">🎓 معلمي السوداني</div><a href="index.html">العودة للرئيسية ←</a></header>
+<header><div class="logo">🎓 معلمي السوداني</div><a id="homeLink" href="index.html">العودة للرئيسية ←</a></header>
 <main>
 <section class="panel">
 <h1>حساب الطالب</h1>
@@ -145,6 +145,7 @@ forgotPasswordButton.addEventListener("click", async () => {
   }
 });
 
+document.getElementById("homeLink").addEventListener("click", (event) => { event.preventDefault(); window.location.replace("index.html"); });
 loginTab.addEventListener("click", () => setMode("login"));
 signupTab.addEventListener("click", () => setMode("signup"));
 form.addEventListener("submit", async (event) => {
@@ -162,14 +163,10 @@ form.addEventListener("submit", async (event) => {
       setMode("login");
     } else {
       await auth.signIn.email({ email, password });
-      showMessage("تم تسجيل الدخول بنجاح.", "success");
-      await refreshSession();
-      if (accountBox.style.display !== "block") {
-        form.style.display = "none";
-        document.querySelector(".tabs").style.display = "none";
-        accountBox.style.display = "block";
-        accountEmail.textContent = email;
-      }
+      const sessionResult = await auth.getSession();
+      if (!sessionResult?.data?.session?.token) throw new Error("تعذر تأكيد جلسة الدخول.");
+      showMessage("تم تسجيل الدخول بنجاح. جارٍ فتح المنصة...", "success");
+      window.location.replace("index.html");
     }
   } catch (error) {
     console.error("Authentication error", error);
