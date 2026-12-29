@@ -206,6 +206,37 @@ async function handle(request) {
     return json({ opportunities: result.rows }, 200, headers);
   }
 
+
+  if (request.method === "GET" && path === "/api/me/subscription") {
+    const result = await pool.query(
+      "SELECT s.id, s.plan_code, s.status, s.current_period_start, s.current_period_end, p.name AS plan_name FROM public.student_subscriptions s JOIN public.subscription_plans p ON p.code = s.plan_code WHERE s.student_id = $1 ORDER BY s.created_at DESC LIMIT 1",
+      [profile.id],
+    );
+    return json({ subscription: result.rows[0] || { plan_code: "free", status: "active", plan_name: "الخطة المجانية" } }, 200, headers);
+  }
+
+  if (request.method === "POST" && path === "/api/me/event-registrations") {
+    const body = await readJson(request);
+    const eventId = body?.event_id;
+    if (Object.keys(body || {}).some((key) => key !== "event_id") || !positiveId(eventId)) {
+      return json({ error: "Invalid event registration" }, 422, headers);
+    }
+    const result = await pool.query(
+      `INSERT INTO public.event_registrations (event_id, student_id)
+       SELECT e.id, $2 FROM public.community_events e
+       WHERE e.id = $1 AND e.status = 'published' AND e.starts_at > now()
+         AND (e.capacity IS NULL OR (
+           SELECT count(*) FROM public.event_registrations r
+           WHERE r.event_id = e.id AND r.status = 'registered'
+         ) < e.capacity)
+       ON CONFLICT (event_id, student_id) DO NOTHING
+       RETURNING id, event_id, status, created_at`,
+      [eventId, profile.id],
+    );
+    if (!result.rows[0]) return json({ error: "Event unavailable, full, or already registered" }, 409, headers);
+    return json({ registration: result.rows[0] }, 201, headers);
+  }
+
   if (request.method === "GET" && path === "/api/plans") {
     const result = await pool.query(
       "SELECT code, name, description, price_minor, currency, billing_interval FROM public.subscription_plans WHERE is_active = true ORDER BY CASE code WHEN 'free' THEN 0 WHEN 'student_plus' THEN 1 ELSE 2 END",
