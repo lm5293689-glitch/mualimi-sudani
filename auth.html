@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b68">
+<title>تسجيل الدخول | معلمي السوداني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Arial,Tahoma,sans-serif;background:#f3f7fb;color:#19324b;display:flex;flex-direction:column}
+header{background:#073b68;color:#fff;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}
+.logo{font-size:21px;font-weight:bold}
+main{width:min(460px,calc(100% - 28px));margin:42px auto;flex:1}
+.panel{background:#fff;border:1px solid #e2eaf0;border-radius:16px;padding:26px;box-shadow:0 8px 28px #173b5812}
+h1{margin:0 0 8px;color:#073b68;font-size:25px}
+.subtitle{color:#6b7d8e;margin:0 0 22px;line-height:1.7}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.tabs button{padding:11px;border:1px solid #d8e3eb;background:#f5f8fa;border-radius:9px;font-size:15px;cursor:pointer}
+.tabs button.active{background:#073b68;color:white;border-color:#073b68}
+label{display:block;font-weight:bold;font-size:14px;margin:14px 0 6px}
+input{width:100%;padding:13px;border:1px solid #ccd8e1;border-radius:9px;font-size:16px;outline:none}
+input:focus{border-color:#087e91;box-shadow:0 0 0 3px #087e9118}
+.primary{width:100%;margin-top:20px;padding:13px;border:0;border-radius:9px;background:#087e91;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.message{display:none;margin-top:15px;padding:12px;border-radius:9px;line-height:1.6;font-size:14px;overflow-wrap:anywhere}
+.message.error{display:block;background:#fff0f0;color:#a32929}
+.message.success{display:block;background:#e9f7ef;color:#176b3a}
+#nameField[hidden]{display:none}
+.account{display:none;margin-top:18px;padding:15px;background:#edf7f8;border-radius:10px;line-height:1.7}
+.account button{margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#073b68;color:#fff;cursor:pointer}
+footer{text-align:center;padding:20px;color:#718096;font-size:13px}
+.small{font-size:12px;color:#748596;line-height:1.7;margin-top:16px}
+</style>
+</head>
+<body>
+<header><div class="logo">🎓 معلمي السوداني</div><a href="index.html">العودة للرئيسية ←</a></header>
+<main>
+<section class="panel">
+<h1>حساب الطالب</h1>
+<p class="subtitle">أنشئ حساباً أو سجّل الدخول للوصول إلى خدمات المنصة التعليمية.</p>
+<div class="tabs">
+<button type="button" id="loginTab" class="active">تسجيل الدخول</button>
+<button type="button" id="signupTab">إنشاء حساب</button>
+</div>
+<form id="authForm">
+<div id="nameField" hidden>
+<label for="fullName">الاسم الكامل</label>
+<input id="fullName" type="text" autocomplete="name" maxlength="100" placeholder="اكتب اسمك الكامل">
+</div>
+<label for="email">البريد الإلكتروني</label>
+<input id="email" type="email" autocomplete="email" required placeholder="name@example.com">
+<label for="password">كلمة المرور</label>
+<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="ثمانية أحرف على الأقل">
+<button class="primary" id="submitButton" type="submit">تسجيل الدخول</button>
+</form>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<div id="accountBox" class="account">
+<strong>أنت مسجل الدخول حالياً.</strong>
+<div id="accountEmail"></div>
+<button type="button" id="logoutButton">تسجيل الخروج</button>
+</div>
+<p class="small">تتم إدارة كلمات المرور والجلسات عبر Neon Better Auth. لا تشارك كلمة المرور مع أي شخص.</p>
+</section>
+</main>
+<footer>© 2026 معلمي السوداني</footer>
+<script type="module">
+import { createAuthClient } from "https://esm.sh/@neon/auth";
+
+const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const auth = createAuthClient(AUTH_URL);
+
+const form = document.getElementById("authForm");
+const loginTab = document.getElementById("loginTab");
+const signupTab = document.getElementById("signupTab");
+const nameField = document.getElementById("nameField");
+const fullName = document.getElementById("fullName");
+const submitButton = document.getElementById("submitButton");
+const message = document.getElementById("message");
+const accountBox = document.getElementById("accountBox");
+const accountEmail = document.getElementById("accountEmail");
+let mode = "login";
+
+function showMessage(text, type = "error") {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+function setMode(nextMode) {
+  mode = nextMode;
+  const signup = mode === "signup";
+  nameField.hidden = !signup;
+  fullName.required = signup;
+  loginTab.classList.toggle("active", !signup);
+  signupTab.classList.toggle("active", signup);
+  submitButton.textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
+  document.getElementById("password").autocomplete = signup ? "new-password" : "current-password";
+  message.className = "message";
+}
+function friendlyError(error) {
+  const raw = String(error?.message || error || "");
+  if (/invalid.?credentials|incorrect|password/i.test(raw)) return "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+  if (/already.?exists|already.?registered|user.?exists/i.test(raw)) return "هذا البريد مسجل بالفعل. جرّب تسجيل الدخول.";
+  if (/password/i.test(raw) && /length|short/i.test(raw)) return "كلمة المرور قصيرة؛ استخدم 8 أحرف على الأقل.";
+  return "تعذر إكمال العملية. تحقق من البيانات واتصال الإنترنت، ثم حاول مرة أخرى.";
+}
+async function refreshSession() {
+  try {
+    const result = await auth.getSession();
+    const session = result?.data?.session;
+    const user = result?.data?.user || session?.user;
+    if (user) {
+      accountBox.style.display = "block";
+      accountEmail.textContent = user.email || user.name || "تم تسجيل الدخول";
+      form.style.display = "none";
+      document.querySelector(".tabs").style.display = "none";
+      showMessage("تم التحقق من جلسة الدخول بنجاح.", "success");
+    }
+  } catch (error) {
+    console.error("Session check failed", error);
+  }
+}
+loginTab.addEventListener("click", () => setMode("login"));
+signupTab.addEventListener("click", () => setMode("signup"));
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  message.className = "message";
+  submitButton.disabled = true;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  try {
+    if (mode === "signup") {
+      const name = fullName.value.trim();
+      if (!name) throw new Error("اكتب الاسم الكامل.");
+      await auth.signUp.email({ name, email, password });
+      showMessage("تم إنشاء الحساب. إذا طُلب منك تأكيد البريد الإلكتروني، راجع صندوق الوارد.", "success");
+      setMode("login");
+    } else {
+      await auth.signIn.email({ email, password });
+      showMessage("تم تسجيل الدخول بنجاح.", "success");
+      await refreshSession();
+      if (accountBox.style.display !== "block") {
+        form.style.display = "none";
+        document.querySelector(".tabs").style.display = "none";
+        accountBox.style.display = "block";
+        accountEmail.textContent = email;
+      }
+    }
+  } catch (error) {
+    console.error("Authentication error", error);
+    showMessage(friendlyError(error));
+  } finally {
+    submitButton.disabled = false;
+  }
+});
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  try {
+    await auth.signOut();
+    accountBox.style.display = "none";
+    form.style.display = "block";
+    document.querySelector(".tabs").style.display = "grid";
+    document.getElementById("password").value = "";
+    showMessage("تم تسجيل الخروج.", "success");
+  } catch (error) {
+    showMessage("تعذر تسجيل الخروج حالياً. حاول مرة أخرى.");
+  }
+});
+refreshSession();
+</script>
+</body>
+</html>
