@@ -14,12 +14,19 @@
 <div class="disclaimer"><b>تنبيه طبي:</b> المعلومات للتعلم والمراجعة ولا تُغني عن المراجع المعتمدة أو تقييم الطبيب المشرف، ولا تستخدم لاتخاذ قرارات علاجية مباشرة.</div>
 <p class="hint">تُرسل الرسائل بعد التحقق من جلسة تسجيل الدخول. لا تُعرض مفاتيح الاتصال داخل المتصفح.</p>
 </main>
-<script>
+<script type="module">
+import { createAuthClient } from "https://esm.sh/@neon/auth";
+const auth = createAuthClient("https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth", { fetchOptions: { credentials: "include" } });
+async function getSessionToken() {
+  const { data, error } = await auth.getSession();
+  if (error || !data?.session?.token) throw new Error("سجّل الدخول أولاً ثم أعد المحاولة.");
+  return data.session.token;
+}
 const form=document.getElementById('form'),promptBox=document.getElementById('prompt'),messages=document.getElementById('messages'),statusBox=document.getElementById('status'),send=document.getElementById('send'),modelSelect=document.getElementById('model');
 const history=[];
 function add(role,text){const el=document.createElement('div');el.className='msg '+role;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
 document.getElementById('clear').onclick=()=>{history.length=0;messages.innerHTML='';add('assistant','بدأنا محادثة جديدة. كيف أساعدك؟')};
-async function loadModels(){try{const r=await fetch('/api/ask-senir/models',{credentials:'same-origin'});if(!r.ok)return;const d=await r.json();for(const m of d.models||[]){const o=document.createElement('option');o.value=m.id;o.textContent=m.name||m.id;modelSelect.appendChild(o)}}catch{}}
+async function loadModels(){try{const token=await getSessionToken();const r=await fetch('/api/ask-senir/models',{headers:{Authorization:'Bearer '+token}});if(!r.ok)return;const d=await r.json();for(const m of d.models||[]){const o=document.createElement('option');o.value=m.id;o.textContent=m.name||m.id;modelSelect.appendChild(o)}}catch{}}
 loadModels();
-form.addEventListener('submit',async e=>{e.preventDefault();const prompt=promptBox.value.trim();if(!prompt||send.disabled)return;add('user',prompt);history.push({role:'user',content:prompt});promptBox.value='';send.disabled=true;statusBox.textContent='سنير يفكر...';try{const r=await fetch('/api/ask-senir',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12),model:modelSelect.value||undefined})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'تعذر إكمال الطلب.');const answer=d.reply||'لم يصل رد من النموذج.';add('assistant',answer);history.push({role:'assistant',content:answer});statusBox.textContent='تم استلام الرد.'}catch(err){add('assistant',err.message);statusBox.textContent='تعذر الاتصال؛ حاول مرة أخرى.'}finally{send.disabled=false;promptBox.focus()}});
+form.addEventListener('submit',async e=>{e.preventDefault();const prompt=promptBox.value.trim();if(!prompt||send.disabled)return;add('user',prompt);history.push({role:'user',content:prompt});promptBox.value='';send.disabled=true;statusBox.textContent='سنير يفكر...';try{const token=await getSessionToken();const r=await fetch('/api/ask-senir',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({messages:history.slice(-12),model:modelSelect.value||undefined})});const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'تعذر إكمال الطلب.');const answer=d.reply||'لم يصل رد من النموذج.';add('assistant',answer);history.push({role:'assistant',content:answer});statusBox.textContent='تم استلام الرد.'}catch(err){add('assistant',err.message);statusBox.textContent='تعذر الاتصال؛ حاول مرة أخرى.'}finally{send.disabled=false;promptBox.focus()}});
 </script></body></html>
