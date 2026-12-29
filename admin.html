@@ -1,26 +1,61 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073b68"><title>لوحة الإدارة | معلمي السوداني</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073b68"><title>دخول المشرف | معلمي السوداني</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#19324b;font-family:Arial,Tahoma,sans-serif;line-height:1.7}header{background:#073b68;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}.wrap{max-width:1150px;margin:25px auto;padding:0 16px}.warning{background:#fff5df;border:1px solid #ead6a5;color:#76551b;padding:13px 16px;border-radius:10px;margin-bottom:18px}.hero{background:linear-gradient(120deg,#073b68,#087e91);color:#fff;padding:22px;border-radius:14px;margin-bottom:18px}.hero h1{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid #e1e9ef;border-radius:13px;padding:17px}.card h2{font-size:18px;color:#073b68;margin:0 0 8px}.card p{color:#68798a;font-size:14px;margin:0 0 12px}.btn{display:inline-block;background:#087e91;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:bold;text-decoration:none;cursor:pointer}.btn.alt{background:#edf3f7;color:#073b68}.row{display:flex;gap:9px;flex-wrap:wrap}.stat{font-size:25px;color:#087e91;font-weight:bold}footer{text-align:center;color:#718096;padding:25px}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#19324b;font-family:Arial,Tahoma,sans-serif;line-height:1.7}header{background:#073b68;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}.wrap{max-width:1150px;margin:25px auto;padding:0 16px}.panel{max-width:480px;margin:35px auto;background:white;border:1px solid #e1e9ef;border-radius:14px;padding:23px;box-shadow:0 8px 28px #173b5812}.panel h1{color:#073b68;margin:0 0 6px;font-size:23px}.muted{color:#68798a;font-size:13px}.field{margin:14px 0}.field label{display:block;font-weight:bold;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid #ccd8e1;border-radius:9px;font-size:16px}.btn{display:inline-block;background:#087e91;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.55}.btn.alt{background:#edf3f7;color:#073b68}.wide{width:100%;margin-top:10px}.message{display:none;margin-top:14px;padding:12px;border-radius:9px;font-size:14px}.message.show{display:block}.error{background:#fff0f0;color:#a32929}.success{background:#e9f7ef;color:#176b3a}.warning{background:#fff5df;color:#76551b;padding:13px 16px;border-radius:10px;margin-bottom:18px}.hero{background:linear-gradient(120deg,#073b68,#087e91);color:#fff;padding:22px;border-radius:14px;margin-bottom:18px}.hero h1{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid #e1e9ef;border-radius:13px;padding:17px}.card h2{font-size:18px;color:#073b68;margin:0 0 8px}.card p{color:#68798a;font-size:14px;margin:0 0 12px}.hidden{display:none!important}.request{margin-top:24px;border-top:1px solid #e2eaf0;padding-top:16px}footer{text-align:center;color:#718096;padding:25px}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<header><strong>🎓 معلمي السوداني · لوحة الإدارة</strong><a href="index.html">العودة للمنصة ←</a></header>
+<header><strong>🎓 معلمي السوداني · بوابة المشرفين</strong><a href="index.html">العودة للمنصة ←</a></header>
 <main class="wrap">
-<div class="warning"><strong>نسخة أولية غير متصلة:</strong> هذه لوحة تصميمية لتحديد وظائف الإدارة. لا تمنح صلاحيات فعلية ولا تعرض بيانات طلاب، ولا تحفظ التعديلات. يجب ربطها لاحقاً بتحقق صلاحيات المدير من الخادم قبل استخدامها.</div>
-<section class="hero"><h1>مركز إدارة المنصة</h1><p>إدارة المحتوى الأكاديمي والمجتمع والفرص والإعلانات والاشتراكات من مكان واحد.</p></section>
-<section class="grid">
-<article class="card"><h2>📚 إدارة المناهج والمواد</h2><p>إضافة السنوات والفصول والمواد والتخصصات وتعديل ترتيبها.</p><a class="btn" href="index.html#curriculum">معاينة المنهج</a></article>
-<article class="card"><h2>📖 الكتب والمراجع</h2><p>رفع ملفات الكتب وربطها بالمادة والسنة والتخصص، مع بيانات المؤلف والطبعة.</p><button class="btn alt" disabled>يتطلب ربط التخزين</button></article>
-<article class="card"><h2>📝 الملخصات والمحاضرات</h2><p>إدارة ملفات PDF والتسجيلات الصوتية والمرئية وتصنيفها.</p><button class="btn alt" disabled>يتطلب ربط التخزين</button></article>
-<article class="card"><h2>🧾 الامتحانات وOSCE</h2><p>إضافة الأسئلة والاختيارات ومفاتيح الإجابة ومحطات التقييم.</p><button class="btn alt" disabled>قيد التطوير</button></article>
-<article class="card"><h2>🗓️ الفعاليات والورش</h2><p>إنشاء الفعاليات وتحديد المقاعد والمواعيد وإدارة التسجيلات.</p><a class="btn" href="community.html">معاينة المجتمع</a></article>
-<article class="card"><h2>💬 المنتدى وزميل الدراسة</h2><p>مراجعة المشاركات والبلاغات وطلبات التواصل وإعدادات الإظهار.</p><a class="btn" href="community.html#study-buddy">معاينة</a></article>
-<article class="card"><h2>💼 الوظائف والتطوع</h2><p>نشر الفرص وتحديد النوع والجهة والموقع وآخر موعد للتقديم.</p><a class="btn" href="career.html">معاينة الفرص</a></article>
-<article class="card"><h2>📢 الإعلانات الرسمية</h2><p>إدارة إعلانات المجلس الطبي ومجلس التخصصات الطبية وإضافة المصدر والتاريخ.</p><a class="btn" href="community.html#official">معاينة الإعلانات</a></article>
-<article class="card"><h2>💳 الخطط والمدفوعات</h2><p>مراجعة الخطط والاشتراكات والمدفوعات المحلية والدولية وطلبات التحويل اليدوي.</p><a class="btn" href="plans.html">معاينة الاشتراكات</a></article>
-<article class="card"><h2>📚 المكتبات الطبية</h2><p>تصنيف الكتب والمراجع والمحاضرات والملفات المنشورة.</p><a class="btn" href="library.html">فتح المكتبات</a></article>
-<article class="card"><h2>🏷️ عروض التخفيضات</h2><p>إعداد رموز الخصم ونسب التخفيض وفترات الصلاحية وشروط الاستخدام.</p><a class="btn" href="offers.html">معاينة العروض</a></article>
-<article class="card"><h2>🎓 الزمالات الطبية</h2><p>تنظيم USMLE وMRCP وMRCS وMRCOG وبقية المسارات.</p><a class="btn" href="fellowships.html">فتح الزمالات</a></article>
-<article class="card"><h2>👥 حسابات الطلاب</h2><p>عرض الحسابات والأدوار وحالة تهيئة الملف الشخصي بعد بناء صلاحيات الإدارة.</p><button class="btn alt" disabled>غير متصل</button></article>
-<article class="card"><h2>📱 مجموعات واتساب</h2><p>إضافة اسم المجموعة ووصفها ورابط الدعوة بعد اعتماده.</p><a class="btn" href="community.html#whatsapp">إدارة المحتوى لاحقاً</a></article>
-<article class="card"><h2>📊 التقارير</h2><p>إحصاءات الاستخدام والتسجيل والفعاليات والاشتراكات بعد ربط البيانات.</p><button class="btn alt" disabled>غير متصل</button></article>
-</section></main><footer>© 2026 معلمي السوداني</footer></body></html>
+<section id="loginPanel" class="panel">
+<h1>تسجيل دخول المشرف</h1><p class="muted">استخدم حساب Neon Better Auth المعتمد من مدير المنصة. حساب الطالب العادي لا يمنح صلاحية الإدارة.</p>
+<form id="loginForm">
+<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div>
+<button class="btn wide" id="loginButton" type="submit">تسجيل الدخول والتحقق من الصلاحية</button>
+</form>
+<div id="message" class="message" role="status" aria-live="polite"></div>
+<p class="muted">إذا لم تكن مشرفاً، أرسل طلب صلاحية من قسم طلبات الانضمام أدناه. لا تنشئ حساباً جديداً بصلاحية إدارية بنفسك.</p>
+<div class="request"><strong>طلب الانضمام إلى فريق الموقع</strong><p class="muted">يُراجع مدير المنصة الطلب ويُنشئ أو يفعّل صلاحية المشرف يدوياً بعد التحقق من الهوية والمسؤوليات.</p><a class="btn alt" href="mailto:aloooosh.m.k@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B5%D9%84%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%85%D8%B4%D8%B1%D9%81%20-%20%D9%85%D8%B9%D9%84%D9%85%D9%8A%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A&body=%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D9%84%3A%0A%D8%A7%D9%84%D8%AF%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%3A%0A%D8%A7%D9%84%D8%B3%D8%A8%D8%A8%3A">إرسال طلب للموافقة</a></div>
+</section>
+<section id="dashboard" class="hidden">
+<div class="warning" id="accessNote"></div>
+<div class="hero"><h1>مركز إدارة المنصة</h1><p>مرحباً <span id="adminName"></span> — صلاحية الإدارة معتمدة لهذا الحساب.</p><button class="btn alt" id="logoutButton">تسجيل الخروج</button></div>
+<div class="grid">
+<article class="card"><h2>📚 إدارة المناهج والمواد</h2><p>إضافة السنوات والفصول والمواد والتخصصات وترتيبها.</p><a class="btn" href="index.html#browse">معاينة المنهج</a></article>
+<article class="card"><h2>📖 الكتب والمراجع</h2><p>تصنيف الكتب وربطها بالمادة والسنة والتخصص.</p><a class="btn alt" href="library.html">فتح المكتبات</a></article>
+<article class="card"><h2>📝 الملخصات والمحاضرات</h2><p>إدارة ملفات PDF والتسجيلات الصوتية والمرئية.</p><a class="btn alt" href="index.html#browse">معاينة الأقسام</a></article>
+<article class="card"><h2>🧾 الامتحانات وOSCE</h2><p>إدارة الأسئلة والاختيارات ومفاتيح الإجابة.</p><a class="btn alt" href="index.html#browse">معاينة</a></article>
+<article class="card"><h2>🗓️ الفعاليات والورش</h2><p>إدارة الفعاليات والتسجيلات.</p><a class="btn alt" href="community.html">معاينة المجتمع</a></article>
+<article class="card"><h2>💬 المنتدى والمجتمع</h2><p>مراجعة المشاركات والبلاغات.</p><a class="btn alt" href="community.html#forum">معاينة</a></article>
+<article class="card"><h2>💼 الوظائف والتطوع</h2><p>نشر الفرص وتحديث المواعيد.</p><a class="btn alt" href="career.html">معاينة الفرص</a></article>
+<article class="card"><h2>📢 الإعلانات الرسمية</h2><p>إدارة الإعلانات والمصادر والتواريخ.</p><a class="btn alt" href="community.html#official">معاينة</a></article>
+<article class="card"><h2>💳 الخطط والمدفوعات</h2><p>مراجعة الخطط والاشتراكات والمدفوعات.</p><a class="btn alt" href="plans.html">معاينة الاشتراكات</a></article>
+<article class="card"><h2>🏷️ عروض التخفيضات</h2><p>إدارة الخصومات وفتراتها.</p><a class="btn alt" href="offers.html">معاينة العروض</a></article>
+<article class="card"><h2>🎓 الزمالات الطبية</h2><p>إدارة مسارات USMLE وMRCP وMRCS وMRCOG.</p><a class="btn alt" href="fellowships.html">فتح الزمالات</a></article>
+<article class="card"><h2>👥 حسابات المشرفين</h2><p>اعتماد طلبات الانضمام وتعيين أدوار الإدارة والمحررين.</p><span class="muted">تفعيل التغييرات الإدارية يتطلب واجهة خادم محمية قبل نشرها.</span></article>
+</div>
+</section>
+</main><footer>© 2026 معلمي السوداني</footer>
+<script type="module">
+import { createAuthClient } from "https://esm.sh/@neon/auth";
+const AUTH_URL="https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const auth=createAuthClient(AUTH_URL);
+const $=id=>document.getElementById(id);
+function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
+function deny(text){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");show(text);}
+function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من جلسة Neon Better Auth ودور الحساب المسجل كـ admin. لم تُفعّل بعد عمليات تغيير البيانات الحساسة؛ يجب أن تمر عبر واجهة خادم تتحقق من الجلسة والصلاحية في كل طلب.";}
+async function check(){
+ try{const result=await auth.getSession();const user=result?.data?.user;if(!user)return;
+ if(user.role!=="admin"){deny("هذا الحساب غير مخوّل بدخول لوحة الإدارة. أرسل طلب صلاحية إلى مدير المنصة.");return;}
+ if(user.emailVerified!==true){deny("تم اعتماد دور الإدارة لهذا البريد، لكن يجب تأكيد البريد الإلكتروني أولاً قبل فتح اللوحة. تحقق من رسالة التفعيل في بريدك.");return;}
+ allow(user);
+ }catch(e){console.error(e);deny("تعذر التحقق من الجلسة. سجّل الدخول مجدداً.");}
+}
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();$("loginButton").disabled=true;
+ try{const email=$("email").value.trim();const password=$("password").value;await auth.signIn.email({email,password});await check();if($("dashboard").classList.contains("hidden")&&$("message").textContent==="")show("تم تسجيل الدخول، لكن لم يتم اعتماد صلاحية المشرف لهذا الحساب.");}
+ catch(e){console.error(e);show("فشل تسجيل الدخول. تحقق من البريد وكلمة المرور ثم حاول مرة أخرى.");}
+ finally{$("loginButton").disabled=false;}
+});
+$("logoutButton").addEventListener("click",async()=>{try{await auth.signOut();location.reload();}catch(e){show("تعذر تسجيل الخروج. حاول مجدداً.");}});
+check();
+</script></body></html>
