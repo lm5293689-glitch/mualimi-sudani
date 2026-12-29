@@ -109,6 +109,25 @@ async function handle(request) {
   if (!authUserId) return json({ error: "Unauthorized" }, 401, headers);
 
   const profile = await resolveProfile(authUserId);
+
+  // Safe first-login provisioning: the verified JWT subject is the only identity key.
+  // The client may provide a display name, but can never choose a profile ID or role.
+  if (request.method === "POST" && (new URL(request.url).pathname.replace(/\\/$/, "") || "/") === "/api/me/profile") {
+    const body = await readJson(request);
+    const fullName = typeof body?.full_name === "string" ? body.full_name.trim() : "";
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        Object.keys(body).some((key) => key !== "full_name") ||
+        fullName.length < 2 || fullName.length > 160) {
+      return json({ error: "Invalid profile details" }, 422, headers);
+    }
+    await pool.query(
+      "INSERT INTO public.app_profiles (auth_user_id, full_name, role) VALUES ($1, $2, 'student') ON CONFLICT (auth_user_id) DO NOTHING",
+      [authUserId, fullName],
+    );
+    const provisioned = await resolveProfile(authUserId);
+    return json({ profile: provisioned }, 200, headers);
+  }
+
   if (!profile) return json({ error: "profile_not_provisioned" }, 409, headers);
 
   const url = new URL(request.url);
