@@ -221,20 +221,43 @@ async function handle(request) {
     if (Object.keys(body || {}).some((key) => key !== "event_id") || !positiveId(eventId)) {
       return json({ error: "Invalid event registration" }, 422, headers);
     }
-    const result = await pool.query(
-      `INSERT INTO public.event_registrations (event_id, student_id)
-       SELECT e.id, $2 FROM public.community_events e
-       WHERE e.id = $1 AND e.status = 'published' AND e.starts_at > now()
-         AND (e.capacity IS NULL OR (
-           SELECT count(*) FROM public.event_registrations r
-           WHERE r.event_id = e.id AND r.status = 'registered'
-         ) < e.capacity)
-       ON CONFLICT (event_id, student_id) DO NOTHING
-       RETURNING id, event_id, status, created_at`,
-      [eventId, profile.id],
-    );
-    if (!result.rows[0]) return json({ error: "Event unavailable, full, or already registered" }, 409, headers);
-    return json({ registration: result.rows[0] }, 201, headers);
+    const client = await pool.connect();
+    try {
+      await client.query("BEGIN");
+      const event = await client.query(
+        "SELECT id, capacity, starts_at FROM public.community_events WHERE id = $1 AND status = 'published' FOR UPDATE",
+        [eventId],
+      );
+      if (!event.rows[0] || new Date(event.rows[0].starts_at) <= new Date()) {
+        await client.query("ROLLBACK");
+        return json({ error: "Event unavailable" }, 409, headers);
+      }
+      if (event.rows[0].capacity !== null) {
+        const count = await client.query(
+          "SELECT count(*)::int AS registered FROM public.event_registrations WHERE event_id = $1 AND status = 'registered'",
+          [eventId],
+        );
+        if (count.rows[0].registered >= event.rows[0].capacity) {
+          await client.query("ROLLBACK");
+          return json({ error: "Event is full" }, 409, headers);
+        }
+      }
+      const result = await client.query(
+        "INSERT INTO public.event_registrations (event_id, student_id) VALUES ($1, $2) ON CONFLICT (event_id, student_id) DO NOTHING RETURNING id, event_id, status, created_at",
+        [eventId, profile.id],
+      );
+      if (!result.rows[0]) {
+        await client.query("ROLLBACK");
+        return json({ error: "Already registered" }, 409, headers);
+      }
+      await client.query("COMMIT");
+      return json({ registration: result.rows[0] }, 201, headers);
+    } catch (error) {
+      await client.query("ROLLBACK");
+      throw error;
+    } finally {
+      client.release();
+    }
   }
 
   if (request.method === "GET" && path === "/api/plans") {
