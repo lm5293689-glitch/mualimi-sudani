@@ -8,7 +8,8 @@
   "scripts": {
     "dev": "neon dev",
     "deploy": "neon deploy",
-    "functions": "neon functions list"
+    "functions": "neon functions list",
+    "test": "node --test"
   },
   "dependencies": {
     "jose": "^6.1.0",
