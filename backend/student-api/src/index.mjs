@@ -169,7 +169,7 @@ async function handle(request) {
       return json({ category: result.rows[0] }, 201, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/categories\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/categories\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["name"]);
         const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -196,7 +196,7 @@ async function handle(request) {
       return json({ subject: result.rows[0] }, 201, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/subjects\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/subjects\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["name", "category"]);
         const name = typeof body.name === "string" ? body.name.trim() : "";
@@ -238,7 +238,7 @@ async function handle(request) {
       return json({ content: result.rows[0] }, 201, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/content\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/content\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["title", "description", "content_type", "subject_id", "category_id", "file_url", "external_url", "is_published"]);
         const fields = ["title", "description", "content_type", "subject_id", "category_id", "file_url", "external_url", "is_published"];
@@ -278,7 +278,7 @@ async function handle(request) {
       return json({ question: result.rows[0] }, 201, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/questions\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/questions\/(\d+)$/);
       if (id && request.method === "DELETE") {
         const result = await pool.query("DELETE FROM public.exam_questions WHERE id=$1 RETURNING id", [id]);
         return result.rowCount ? json({ deleted: true }, 200, headers) : json({ error: "Not found" }, 404, headers);
@@ -304,7 +304,7 @@ async function handle(request) {
       return json({ event: result.rows[0] }, 201, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/events\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/events\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["status"]);
         if (!new Set(["draft", "published", "cancelled", "completed"]).has(body.status)) return json({ error: "Invalid event status" }, 422, headers);
@@ -331,7 +331,7 @@ async function handle(request) {
       return json({ opportunity: result.rows[0] }, 201, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/opportunities\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/opportunities\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["status"]);
         if (!new Set(["pending_review", "published", "expired", "rejected"]).has(body.status)) return json({ error: "Invalid opportunity status" }, 422, headers);
@@ -345,7 +345,7 @@ async function handle(request) {
       return json({ posts: result.rows }, 200, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/posts\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/posts\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["moderation_status"]);
         if (!new Set(["pending", "published", "hidden", "rejected"]).has(body.moderation_status)) return json({ error: "Invalid moderation status" }, 422, headers);
@@ -359,7 +359,7 @@ async function handle(request) {
       return json({ tickets: result.rows }, 200, headers);
     }
     {
-      const id = idFromPath(/^\/api\/admin\/support-tickets\/(\\d+)$/);
+      const id = idFromPath(/^\/api\/admin\/support-tickets\/(\d+)$/);
       if (id && request.method === "PATCH") {
         const body = await bodyObject(["status", "admin_response"]);
         if (!new Set(["open", "in_progress", "resolved", "closed"]).has(body.status) ||
