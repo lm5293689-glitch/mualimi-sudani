@@ -9,7 +9,7 @@ This additive migration defines the development schema for:
 - subscription and payment transaction references.
 
 ## Safety and implementation gates
-- This migration is a file only; it has not been applied to any Neon branch.
+- Applied successfully to the isolated Neon development branch `student-onboarding-dev` (`br-still-river-bocsy20e`) on 2026-12-29. It has NOT been applied to production.
 - Apply only to the isolated development branch after schema review and backups.
 - Never modify `neon_auth`.
 - Never accept a student/profile ID from the browser as the owner. Resolve the authenticated subject to `public.app_profiles.id` on the server.
