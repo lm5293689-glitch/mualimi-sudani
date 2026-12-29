@@ -79,6 +79,6 @@ Implemented routes:
 - Subscription administration: plan catalogue and price/active-state edits; payment transactions are read-only.
 - Every mutation uses a fixed route/table allowlist and parameterized SQL. Paid entitlements are not activated by admin browser requests; payment provider webhook verification is still required.
 
-The Pages same-origin proxy is `functions/api/admin/[[path]].js`. Set the Cloudflare Pages environment variable `NEON_API_URL` to the deployed Neon Function invocation URL before using it. It returns 503 while unset. No Neon Function is deployed on the development branch yet, so the API and dashboard integration are source-complete but not live.
+The Pages same-origin proxy is `functions/api/admin/[[path]].js`. The preview hostname `feat-primary-navigation-hier.mualimi-sudani.pages.dev` is pinned to the isolated development Neon Function. Production intentionally fails closed until its own production API is deployed and `NEON_API_URL` is configured in Cloudflare Pages production settings. The development Neon Function `studentapi` is deployed and active on branch `student-onboarding-dev`; production has no corresponding admin API deployment.
 
 The designated admin account was also assigned the `admin` role on the isolated development branch and verified there. Production role assignment remains separately verified. Do not copy the production database URL or credentials into Git.
