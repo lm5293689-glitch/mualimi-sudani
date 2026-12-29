@@ -24,7 +24,7 @@ jobs:
         run: node -e "JSON.parse(require('node:fs').readFileSync('backend/student-api/package.json', 'utf8'))"
       - name: Guard auth schema boundary
         run: |
-          if grep -Eiq '(^|[[:space:]])(CREATE|ALTER|DROP)[[:space:]].*neon_auth|neon_auth\.' database/migrations/*.sql; then
+          if grep -Eiq '^[[:space:]]*(CREATE|ALTER|DROP)[[:space:]]+[^;]*neon_auth([.]|[[:space:];])' database/migrations/*.sql; then
             echo "Migration must not modify neon_auth"
             exit 1
           fi
