@@ -43,27 +43,31 @@ const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
 function deny(text){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");show(text);}
 function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من جلسة Neon Better Auth ودور المشرف عبر نقطة تحقق على الخادم. لا تُنفذ تغييرات إدارية إلا عبر واجهات خادم تتحقق من الصلاحية في كل طلب.";}
-async function check(){
+async function check(sessionToken=null){
  try{
-  const result=await auth.getSession();
-  const session=result?.data?.session;
-  const user=result?.data?.user;
-  if(!session?.token||!user){deny("لم يتم العثور على جلسة دخول صالحة. سجّل الدخول بحساب المشرف.");return;}
+  let token=sessionToken;
+  if(!token){
+   const result=await auth.getSession();
+   if(result?.error)throw result.error;
+   const session=result?.data?.session||result?.session;
+   token=session?.token||session?.sessionToken||result?.data?.token||null;
+  }
+  if(!token){deny("تم تسجيل الدخول، لكن تعذر الحصول على رمز الجلسة للتحقق من صلاحية المشرف. أعد المحاولة.");return;}
   const response=await fetch("/api/admin/verify",{
    method:"POST",
    headers:{"Content-Type":"application/json","Accept":"application/json"},
    credentials:"same-origin",
    cache:"no-store",
-   body:JSON.stringify({sessionToken:session.token})
+   body:JSON.stringify({sessionToken:token})
   });
   const verified=await response.json().catch(()=>({}));
-  if(!response.ok||verified.authorized!==true||!verified.user){deny(response.status===403?"هذا الحساب لا يحمل صلاحية مشرف معتمدة على الخادم.":"تعذر على الخادم التحقق من جلسة المشرف. سجّل الدخول مجدداً.");return;}
+  if(!response.ok||verified.authorized!==true||!verified.user){deny(response.status===403?"الحساب مسجل لكنه لا يملك دور مشرف معتمداً على الخادم.":"تعذر التحقق من جلسة المشرف. تحقق من تفعيل خدمة التحقق ثم أعد تسجيل الدخول.");return;}
   allow(verified.user);
- }catch(e){console.error(e);deny("تعذر التحقق من صلاحية المشرف على الخادم. حاول تسجيل الدخول مجدداً.");}
+ }catch(e){console.error("Admin session verification failed",e);deny("فشل التحقق من جلسة المشرف. تحقق من اتصال Neon ثم أعد المحاولة.");}
 }
 $("loginForm").addEventListener("submit",async e=>{
  e.preventDefault();$("loginButton").disabled=true;
- try{const email=$("email").value.trim();const password=$("password").value;await auth.signIn.email({email,password});await check();if($("dashboard").classList.contains("hidden")&&$("message").textContent==="")show("تم تسجيل الدخول، لكن الخادم لم يعتمد صلاحية المشرف لهذا الحساب.");}
+ try{const email=$("email").value.trim();const password=$("password").value;const signed=await auth.signIn.email({email,password});if(signed?.error)throw signed.error;const session=signed?.data?.session||signed?.session||null;const token=session?.token||session?.sessionToken||signed?.data?.token||null;await check(token);}
  catch(e){console.error(e);show("فشل تسجيل الدخول. تحقق من البريد وكلمة المرور ثم حاول مرة أخرى.");}
  finally{$("loginButton").disabled=false;}
 });
