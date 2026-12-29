@@ -399,6 +399,28 @@ footer {
 </footer>
 
 <script>
+
+/* فتح صفحة المادة عند الضغط على بطاقتها */
+document.querySelectorAll('#subjectGrid .card').forEach(card => {
+  const title = card.querySelector('h3')?.textContent.trim();
+  if (!title) return;
+  const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  card.style.cursor = 'pointer';
+  card.setAttribute('role', 'link');
+  card.setAttribute('tabindex', '0');
+  card.setAttribute('aria-label', 'فتح مادة ' + title);
+  const openSubject = () => {
+    window.location.href = 'subject.html?subject=' + encodeURIComponent(slug);
+  };
+  card.addEventListener('click', openSubject);
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      openSubject();
+    }
+  });
+});
+
 function filterSubjects() {
   const q = document.getElementById('search').value.toLowerCase();
 
