@@ -35,6 +35,7 @@ test("responses are non-cacheable and unsupported browser origins are rejected",
   assert.match(api, /Cache-Control", "no-store"/);
   assert.match(api, /Origin not allowed/);
   assert.match(api, /allowedOrigins\.has\(origin\)/);
+  assert.ok(api.includes('"https://feat-platform-expansion-v2.mualimi-sudani.pages.dev"'));
 });
 
 test("first-login, moderation, and private study-buddy routes remain present", () => {
