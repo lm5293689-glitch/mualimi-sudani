@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#073b68">
+<title>معاينة لوحة الطالب | معلمي السوداني</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Tahoma,sans-serif;background:#f3f7fb;color:#19324b;line-height:1.7}
+header{background:#073b68;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-size:21px;font-weight:bold}
+header a{color:#fff;text-decoration:none}
+main{max-width:1120px;margin:28px auto;padding:0 16px}
+.notice{background:#fff8e7;border:1px solid #f0dfb2;color:#795b18;padding:13px 16px;border-radius:10px;margin-bottom:20px}
+.welcome{background:linear-gradient(135deg,#073b68,#087e91);color:white;border-radius:16px;padding:25px;margin-bottom:20px}
+.welcome h1{margin:0 0 5px;font-size:27px}
+.welcome p{margin:0;opacity:.95}
+.layout{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+.panel{background:white;border:1px solid #e3ebf1;border-radius:14px;padding:20px;box-shadow:0 3px 14px #173b580c}
+h2{font-size:19px;color:#073b68;margin:0 0 14px}
+.progress-track{height:10px;background:#e8eef3;border-radius:10px;overflow:hidden;margin:12px 0}
+.progress-fill{height:100%;width:20%;background:#087e91;border-radius:10px}
+.steps{display:grid;gap:10px}
+.step{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid #e6edf2;border-radius:10px}
+.number{width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#e6f4f6;color:#087e91;font-weight:bold;flex:none}
+.step strong{display:block}
+.step small{color:#718096}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{padding:15px;border:1px solid #e6edf2;border-radius:11px;background:#fbfdff}
+.tile span{font-size:23px}
+.tile strong{display:block;color:#073b68;margin-top:5px}
+.tile p{font-size:13px;color:#718096;margin:3px 0 0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-block;background:#087e91;color:white;text-decoration:none;padding:10px 15px;border-radius:8px;font-weight:bold}
+.btn.secondary{background:#edf3f7;color:#073b68}
+footer{text-align:center;color:#718096;padding:25px;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.welcome h1{font-size:23px}}
+@media(max-width:380px){.tiles{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎓 معلمي السوداني</div>
+  <a href="index.html">العودة للرئيسية ←</a>
+</header>
+<main>
+  <div class="notice"><strong>معاينة تطويرية:</strong> هذه واجهة أولية فقط. لم تُربط بعد بحساب الطالب أو قاعدة البيانات، ولا تحفظ أي بيانات. لن تظهر بيانات شخصية قبل اكتمال التحقق الآمن من جلسة الدخول.</div>
+  <section class="welcome">
+    <h1>مرحباً بك في رحلتك التعليمية</h1>
+    <p>من هنا ستتمكن من تنظيم دراستك والوصول إلى مصادر المواد والامتحانات ومتابعة تقدمك.</p>
+  </section>
+  <div class="layout">
+    <section class="panel">
+      <h2>🚀 خطوات البداية</h2>
+      <p>أكمل الخطوات التالية لتجهيز مساحتك الدراسية.</p>
+      <div class="progress-track" role="progressbar" aria-label="تقدم إعداد الحساب" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20"><div class="progress-fill"></div></div>
+      <small>تصميم مبدئي — نسبة التقدم غير مرتبطة بحساب حقيقي.</small>
+      <div class="steps" style="margin-top:14px">
+        <div class="step"><span class="number">1</span><div><strong>تأكيد حسابك</strong><small>يتم عبر صفحة تسجيل الدخول الحالية.</small></div></div>
+        <div class="step"><span class="number">2</span><div><strong>إكمال الملف الشخصي</strong><small>الاسم والجامعة والسنة الدراسية.</small></div></div>
+        <div class="step"><span class="number">3</span><div><strong>اختيار المواد</strong><small>حدد المواد التي تريد متابعتها.</small></div></div>
+        <div class="step"><span class="number">4</span><div><strong>ابدأ التعلم</strong><small>تصفح الكتب والملخصات والمحاضرات.</small></div></div>
+        <div class="step"><span class="number">5</span><div><strong>اختبر تقدمك</strong><small>حل الاختبارات وراجع نتائجك.</small></div></div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>📚 مساحة التعلم</h2>
+      <div class="tiles">
+        <div class="tile"><span>📖</span><strong>الكتب والمراجع</strong><p>مصادر منظمة حسب المادة.</p></div>
+        <div class="tile"><span>📝</span><strong>الملخصات</strong><p>مراجعات ونقاط عالية الأهمية.</p></div>
+        <div class="tile"><span>🎧</span><strong>المحاضرات</strong><p>تسجيلات صوتية ومرئية.</p></div>
+        <div class="tile"><span>🧾</span><strong>الامتحانات</strong><p>اختبارات سابقة وتفاعلية.</p></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="index.html#subjects">تصفح المواد</a>
+        <a class="btn secondary" href="auth.html">حساب الطالب</a>
+      </div>
+    </section>
+  </div>
+  <section class="panel" style="margin-top:16px">
+    <h2>💬 الدعم والمساعدة</h2>
+    <p>سيكون بإمكانك إرسال طلب دعم ومتابعة الردود بعد اكتمال ربط الخدمة بنظام الحسابات.</p>
+  </section>
+</main>
+<footer>© 2026 معلمي السوداني</footer>
+</body>
+</html>
