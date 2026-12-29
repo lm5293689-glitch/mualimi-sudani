@@ -30,8 +30,8 @@ card('🧬','التخصصات الطبية','التخصصات وامتحانات
   card('1️⃣','Part 1','الجزء الأول',resources()),card('2️⃣','Part 2','الجزء الثاني',resources())
  ]))
 ]),
-card('📚','المكتبات الطبية','المكتبات حسب المرحلة والتخصص',[
- card('📘','مكتبة Preclinical','كتب العلوم الأساسية',resources()),card('🩺','مكتبة Clerkship','مراجع الفروع السريرية',resources()),card('🎓','مكتبة الزمالات','مراجع الامتحانات المهنية',resources()),card('🧬','مكتبة التخصصات','مراجع التخصصات',resources()),card('📝','بنك الامتحانات','أسئلة وامتحانات',resources()),card('🎧','المحاضرات والملخصات','مصادر صوتية وملخصات',resources())
+card('📚','المكتبات الورقية','مكتبتان للكتب والمراجع الورقية',[
+ card('📖','مكتبة ١','المكتبة الورقية الأولى',[],'library.html#library-1'),card('📚','مكتبة ٢','المكتبة الورقية الثانية',[],'library.html#library-2')
 ]),
 card('🎓','الزمالات والامتحانات المهنية','المسارات الأمريكية والبريطانية',[
  card('🇺🇸','الزمالة الأمريكية · USMLE','المسار الأمريكي',[
@@ -47,12 +47,15 @@ card('🏷️','عروض التخفيضات','العروض والخصومات ا
 card('💳','الاشتراكات والدفع','الخطط المجانية والمدفوعة',[
  card('🆓','الخطة المجانية','الخدمات المتاحة',[],'plans.html'),card('⭐','الخطط المدفوعة','مزايا الاشتراك',[],'plans.html')
 ]),
-card('💬','المجتمع والفعاليات','التواصل والأنشطة التعليمية',[
- card('💬','المنتدى','نقاشات علمية',[],'community.html#forum'),card('📅','الورش والفعاليات','ورش ومؤتمرات',[],'community.html#events'),card('🤝','زميل دراسة','شريك مذاكرة',[],'community.html#study-buddy'),card('📢','الإعلانات الرسمية','إعلانات موثقة',[],'community.html#official')
-]),
-card('💼','المسار المهني','العمل والتطوع والتطوير',[
- card('💼','فرص العمل','وظائف وتدريب',[],'career.html#jobs'),card('💚','التطوع','مبادرات وحملات',[],'career.html#volunteer'),card('🎓','الدراسات العليا','برامج الدراسات العليا',[],'services.html#postgraduate'),card('📰','المجلات الطبية','أبحاث ودوريات',[],'services.html#journals'),card('🤖','اسأل سنير','مساعد تعليمي',[],'ai.html')
-])
+card('💬','المنتدى','نقاشات علمية',[],'community.html#forum'),
+card('📅','الورش والفعاليات','ورش ومؤتمرات',[],'community.html#events'),
+card('🤝','زميل دراسة','شريك مذاكرة',[],'community.html#study-buddy'),
+card('📢','الإعلانات الرسمية','إعلانات موثقة',[],'community.html#official'),
+card('💼','فرص العمل','وظائف وتدريب',[],'career.html#jobs'),
+card('💚','التطوع','مبادرات وحملات',[],'career.html#volunteer'),
+card('🎓','الدراسات العليا','برامج الدراسات العليا',[],'services.html#postgraduate'),
+card('📰','المجلات الطبية','أبحاث ودوريات',[],'services.html#journals'),
+card('🤖','اسأل سنير','مساعد تعليمي',[],'ai.html')
 ];
 let stack=[{title:'الأقسام الرئيسية',items:data}],current=data;
 const itemsEl=document.getElementById('items'),titleEl=document.getElementById('pageTitle'),hintEl=document.getElementById('pageHint'),crumbs=document.getElementById('crumbs'),back=document.getElementById('backBtn'),search=document.getElementById('search');
