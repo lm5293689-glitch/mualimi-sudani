@@ -420,9 +420,6 @@ async function handle(request) {
 
   if (!profile) return json({ error: "profile_not_provisioned" }, 409, headers);
 
-  const url = new URL(request.url);
-  const path = url.pathname.replace(/\/$/, "") || "/";
-
   if (request.method === "GET" && path === "/api/me") {
     const onboarding = await pool.query(
       "SELECT status, current_step, study_year, university, preferred_subject_id, learning_goals, started_at, completed_at, updated_at FROM public.student_onboarding WHERE student_id = $1",
