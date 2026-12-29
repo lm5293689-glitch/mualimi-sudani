@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#073b68"><title>لوحة الإدارة | معلمي السوداني</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#19324b;font-family:Arial,Tahoma,sans-serif;line-height:1.7}header{background:#073b68;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}.wrap{max-width:1150px;margin:25px auto;padding:0 16px}.notice{padding:14px 16px;border-radius:10px;margin-bottom:18px}.warning{background:#fff5df;border:1px solid #ead6a5;color:#76551b}.error{background:#fff0f0;border:1px solid #f0caca;color:#942b2b}.success{background:#e9f7ef;border:1px solid #cce9d6;color:#176b3a}.hero{background:linear-gradient(120deg,#073b68,#087e91);color:#fff;padding:22px;border-radius:14px;margin-bottom:18px}.hero h1{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid #e1e9ef;border-radius:13px;padding:17px}.card h2{font-size:18px;color:#073b68;margin:0 0 8px}.card p{color:#68798a;font-size:14px;margin:0 0 12px}.btn{display:inline-block;background:#087e91;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:bold;text-decoration:none;cursor:pointer}.btn.alt{background:#edf3f7;color:#073b68}footer{text-align:center;color:#718096;padding:25px}[hidden]{display:none!important}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#19324b;font-family:Arial,Tahoma,sans-serif;line-height:1.7}header{background:#073b68;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}.wrap{max-width:1150px;margin:25px auto;padding:0 16px}.notice{padding:14px 16px;border-radius:10px;margin-bottom:18px}.warning{background:#fff5df;border:1px solid #ead6a5;color:#76551b}.error{background:#fff0f0;border:1px solid #f0caca;color:#942b2b}.success{background:#e9f7ef;border:1px solid #cce9d6;color:#176b3a}.hero{background:linear-gradient(120deg,#073b68,#087e91);color:#fff;padding:22px;border-radius:14px;margin-bottom:18px}.hero h1{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid #e1e9ef;border-radius:13px;padding:17px}.card h2{font-size:18px;color:#073b68;margin:0 0 8px}.card p{color:#68798a;font-size:14px;margin:0 0 12px}.btn{display:inline-block;background:#087e91;color:#fff;border:0;border-radius:8px;padding:9px 13px;font-weight:bold;text-decoration:none;cursor:pointer}.btn.alt{background:#edf3f7;color:#073b68}footer{text-align:center;color:#718096;padding:25px}.admin-tools{margin-top:22px;background:#fff;border:1px solid #e1e9ef;border-radius:13px;padding:18px}.admin-tools h2{color:#073b68}.admin-tools input,.admin-tools select,.admin-tools textarea{width:100%;padding:10px;border:1px solid #ccd8e1;border-radius:8px;font:inherit;margin:5px 0 12px}.admin-tools textarea{min-height:130px;direction:ltr;text-align:left}.admin-tools pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f5f8fa;padding:14px;border-radius:9px;max-height:420px;overflow:auto;direction:ltr;text-align:left}.admin-tools .tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.admin-tools label{font-weight:bold;font-size:14px}[hidden]{display:none!important}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}}
 </style></head><body>
 <header><strong>🎓 معلمي السوداني · لوحة الإدارة</strong><a href="index.html">العودة للمنصة ←</a></header>
 <main class="wrap">
@@ -25,6 +25,37 @@
 <article class="card"><h2>👥 حسابات الطلاب</h2><p>إدارة الحسابات والأدوار وحالة تهيئة الملف الشخصي.</p><button class="btn alt" disabled>قيد الربط بواجهة الإدارة</button></article>
 <article class="card"><h2>📱 مجموعات واتساب</h2><p>إضافة اسم المجموعة ووصفها ورابط الدعوة بعد اعتماده.</p><a class="btn" href="community.html#whatsapp">معاينة</a></article>
 <article class="card"><h2>📊 التقارير</h2><p>إحصاءات الاستخدام والتسجيل والفعاليات والاشتراكات بعد ربط البيانات.</p><button class="btn alt" disabled>غير متصل</button></article>
+</section>
+<section class="admin-tools" id="adminWorkspace">
+  <h2>مركز العمليات الفعلية</h2>
+  <p>هذه الواجهة تتصل بواجهة الإدارة المحمية على الخادم. كل طلب يُعاد التحقق من دور المشرف في Neon Auth قبل تنفيذ أي تغيير.</p>
+  <div class="tool-grid">
+    <div><label for="adminEndpoint">مسار API</label><input id="adminEndpoint" value="/api/admin/overview" autocomplete="off"></div>
+    <div><label for="adminMethod">نوع العملية</label><select id="adminMethod"><option>GET</option><option>POST</option><option>PATCH</option><option>DELETE</option></select></div>
+  </div>
+  <label for="adminPayload">بيانات العملية (JSON) — اتركها فارغة مع GET وDELETE</label>
+  <textarea id="adminPayload" placeholder='{"name":"اسم المادة"}'></textarea>
+  <div style="display:flex;gap:9px;flex-wrap:wrap">
+    <button class="btn" id="adminRun" type="button">تنفيذ العملية</button>
+    <button class="btn alt" id="adminOverview" type="button">تحديث الإحصاءات</button>
+  </div>
+  <p id="adminApiState" class="muted" role="status">جارٍ تجهيز الاتصال بواجهة الإدارة…</p>
+  <h3>نتيجة العملية</h3>
+  <pre id="adminResult" aria-live="polite">لم تُنفذ أي عملية بعد.</pre>
+  <details><summary>مسارات الإدارة المتاحة</summary>
+    <ul>
+      <li>GET/POST /api/admin/categories — وإدارة /categories/{id} بواسطة PATCH أو DELETE.</li>
+      <li>GET/POST /api/admin/subjects — وتعديل /subjects/{id}.</li>
+      <li>GET/POST /api/admin/content — وتعديل أو حذف /content/{id}.</li>
+      <li>GET/POST /api/admin/questions — إضافة الأسئلة وحذفها.</li>
+      <li>GET/POST /api/admin/events — وتغيير حالة /events/{id}.</li>
+      <li>GET/POST /api/admin/opportunities — ومراجعة /opportunities/{id}.</li>
+      <li>GET /api/admin/posts — ومراجعة /posts/{id}.</li>
+      <li>GET /api/admin/support-tickets — وتحديث /support-tickets/{id}.</li>
+      <li>GET /api/admin/plans — وتعديل /plans/{code}.</li>
+      <li>GET /api/admin/payments — عرض فقط؛ لا يتم اعتماد الدفع أو تفعيل اشتراك من هذه الواجهة.</li>
+    </ul>
+  </details>
 </section>
 </div>
 </main><footer>© 2026 معلمي السوداني</footer>
@@ -64,10 +95,59 @@ async function verifyAdmin() {
     state.className = "notice success";
     state.textContent = "تم التحقق من صلاحية المشرف بنجاح.";
     app.hidden = false;
+    document.getElementById("adminApiState").textContent = "تم تسجيل الدخول. يجري الاتصال بواجهة الإدارة…";
+    await runAdminRequest("/api/admin/overview", "GET", null);
   } catch (error) {
     console.error("Admin authorization check failed", error);
     deny("تعذر التحقق من الصلاحية من خادم المصادقة؛ تم إيقاف عرض لوحة الإدارة احتياطياً.");
   }
 }
+async function adminToken() {
+  const result = await auth.token();
+  const token = result?.data?.token;
+  if (result?.error || !token) throw new Error("تعذر الحصول على رمز جلسة صالح.");
+  return token;
+}
+async function runAdminRequest(endpoint, method, payload) {
+  const output = document.getElementById("adminResult");
+  const status = document.getElementById("adminApiState");
+  status.textContent = "جارٍ تنفيذ الطلب…";
+  try {
+    if (!endpoint.startsWith("/api/admin/") && endpoint !== "/api/admin") throw new Error("المسار يجب أن يبدأ بـ /api/admin/");
+    const token = await adminToken();
+    const response = await fetch(endpoint, {
+      method,
+      headers: { Authorization: "Bearer " + token, ...(payload ? { "Content-Type": "application/json" } : {}) },
+      body: payload ? JSON.stringify(payload) : undefined,
+      cache: "no-store",
+    });
+    const data = await response.json().catch(() => ({ error: "استجابة غير صالحة من الخادم" }));
+    output.textContent = JSON.stringify(data, null, 2);
+    status.textContent = response.ok ? "نجحت العملية." : "فشلت العملية (" + response.status + ").";
+    status.style.color = response.ok ? "#176b3a" : "#942b2b";
+    return data;
+  } catch (error) {
+    output.textContent = error.message || "تعذر تنفيذ العملية.";
+    status.textContent = "تعذر الاتصال بواجهة الإدارة.";
+    status.style.color = "#942b2b";
+    return null;
+  }
+}
+document.getElementById("adminRun").addEventListener("click", async () => {
+  const endpoint = document.getElementById("adminEndpoint").value.trim();
+  const method = document.getElementById("adminMethod").value;
+  const raw = document.getElementById("adminPayload").value.trim();
+  let payload = null;
+  if (raw) {
+    try { payload = JSON.parse(raw); }
+    catch { document.getElementById("adminApiState").textContent = "صيغة JSON غير صحيحة."; return; }
+  }
+  if (["POST", "PATCH"].includes(method) && !payload) {
+    document.getElementById("adminApiState").textContent = "أدخل بيانات JSON لهذه العملية.";
+    return;
+  }
+  await runAdminRequest(endpoint, method, payload);
+});
+document.getElementById("adminOverview").addEventListener("click", () => runAdminRequest("/api/admin/overview", "GET", null));
 verifyAdmin();
 </script></body></html>
