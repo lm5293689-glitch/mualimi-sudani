@@ -31,6 +31,7 @@ input:focus{border-color:#087e91;box-shadow:0 0 0 3px #087e9118}
 .account button{margin-top:10px;padding:9px 14px;border:0;border-radius:8px;background:#073b68;color:#fff;cursor:pointer}
 footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 .small{font-size:12px;color:#748596;line-height:1.7;margin-top:16px}
+.forgot{display:block;margin:12px auto 0;padding:6px;border:0;background:transparent;color:#087e91;text-decoration:underline;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -54,6 +55,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 <input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="ثمانية أحرف على الأقل">
 <button class="primary" id="submitButton" type="submit">تسجيل الدخول</button>
 </form>
+<button type="button" class="forgot" id="forgotPasswordButton">نسيت كلمة المرور؟</button>
 <div id="message" class="message" role="status" aria-live="polite"></div>
 <div id="accountBox" class="account">
 <strong>أنت مسجل الدخول حالياً.</strong>
@@ -79,6 +81,7 @@ const submitButton = document.getElementById("submitButton");
 const message = document.getElementById("message");
 const accountBox = document.getElementById("accountBox");
 const accountEmail = document.getElementById("accountEmail");
+const forgotPasswordButton = document.getElementById("forgotPasswordButton");
 let mode = "login";
 
 function showMessage(text, type = "error") {
@@ -93,6 +96,7 @@ function setMode(nextMode) {
   loginTab.classList.toggle("active", !signup);
   signupTab.classList.toggle("active", signup);
   submitButton.textContent = signup ? "إنشاء الحساب" : "تسجيل الدخول";
+  forgotPasswordButton.style.display = signup ? "none" : "block";
   document.getElementById("password").autocomplete = signup ? "new-password" : "current-password";
   message.className = "message";
 }
@@ -119,6 +123,28 @@ async function refreshSession() {
     console.error("Session check failed", error);
   }
 }
+forgotPasswordButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  if (!email) {
+    showMessage("اكتب بريدك الإلكتروني أولاً، ثم اضغط نسيت كلمة المرور.");
+    document.getElementById("email").focus();
+    return;
+  }
+  forgotPasswordButton.disabled = true;
+  try {
+    await auth.requestPasswordReset({
+      email,
+      redirectTo: `${window.location.origin}/reset-password.html`
+    });
+    showMessage("إذا كان البريد مسجلاً، فستصلك رسالة تحتوي رابط إعادة تعيين كلمة المرور. تحقق من الوارد والرسائل غير المرغوب فيها.", "success");
+  } catch (error) {
+    console.error("Password reset request failed", error);
+    showMessage("تعذر إرسال طلب الاستعادة حالياً. تحقق من إعدادات البريد في Neon ثم حاول مرة أخرى.");
+  } finally {
+    forgotPasswordButton.disabled = false;
+  }
+});
+
 loginTab.addEventListener("click", () => setMode("login"));
 signupTab.addEventListener("click", () => setMode("signup"));
 form.addEventListener("submit", async (event) => {
