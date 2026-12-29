@@ -7,7 +7,7 @@
 <main class="wrap">
 <section id="accessState" class="notice warning" role="status" aria-live="polite">جارٍ التحقق من جلسة الدخول وصلاحية المشرف من خادم Neon…</section>
 <div id="adminApp" hidden>
-<section class="notice success">تم التحقق من صلاحية الإدارة عبر واجهة Neon Better Auth المحمية من الخادم. لا تعتمد هذه الصفحة وحدها كحماية لأي عملية بيانات؛ يجب أن تتحقق كل واجهة API أو عملية حفظ/حذف من صلاحية المشرف أيضاً.</section>
+<section class="notice success">تم التحقق من دور المشرف في جلسة Neon Auth. هذا فحص لعرض الواجهة فقط؛ يجب أن تتحقق كل واجهة API أو عملية حفظ/حذف من صلاحية المشرف على الخادم أيضاً.</section>
 <section class="hero"><h1>مركز إدارة المنصة</h1><p>إدارة المحتوى الأكاديمي والمجتمع والفرص والإعلانات والاشتراكات من مكان واحد.</p></section>
 <section class="grid">
 <article class="card"><h2>📚 إدارة المناهج والمواد</h2><p>إضافة السنوات والفصول والمواد والتخصصات وتعديل ترتيبها.</p><a class="btn" href="index.html#curriculum">معاينة المنهج</a></article>
@@ -49,15 +49,15 @@ function deny(message, loginLink=true) {
 async function verifyAdmin() {
   try {
     const sessionResult = await auth.getSession();
-    const user = sessionResult?.data?.user || sessionResult?.data?.session?.user;
+    const session = sessionResult?.data;
+    const user = session?.user || session?.session?.user;
     if (sessionResult?.error || !user?.id) {
       deny("يلزم تسجيل الدخول بحساب مشرف للوصول إلى هذه الصفحة.");
       return;
     }
-    // This endpoint is enforced by Managed Better Auth on the server.
-    // It returns only the current user's own record; non-admin roles are rejected.
-    const permissionResult = await auth.admin.getUser({ query: { id: user.id } });
-    if (permissionResult?.error || !permissionResult?.data) {
+    // Neon Managed Auth exposes the global application role on session.user.role.
+    // This is a UI gate only; every future server/API mutation must enforce the role again.
+    if (user.role !== "admin") {
       deny("تم تسجيل الدخول، لكن الحساب لا يحمل صلاحية المشرف. تم منع الوصول.");
       return;
     }
