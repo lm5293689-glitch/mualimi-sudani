@@ -44,3 +44,33 @@ test("first-login, moderation, and private study-buddy routes remain present", (
   assert.match(api, /b\.is_visible = true/);
   assert.doesNotMatch(api, /SELECT[\s\S]{0,200}email[\s\S]{0,100}FROM public\.study_buddy_profiles/);
 });
+
+test("admin routes authorize from Neon Auth, independently of app_profiles", () => {
+  assert.match(api, /path\.startsWith\("\/api\/admin"\)/);
+  assert.match(api, /FROM neon_auth\."user" WHERE id = \$1/);
+  assert.match(api, /authUser\.rows\[0\]\.role !== "admin"/);
+  assert.ok(api.indexOf('path.startsWith("/api/admin")') < api.indexOf("const profile = await resolveProfile(authUserId)"));
+});
+
+test("admin writes use parameterized SQL and a fixed route/table allowlist", () => {
+  assert.match(api, /INSERT INTO public\.learning_content[\s\S]*?\[title,/);
+  assert.match(api, /UPDATE public\.community_posts SET moderation_status=\$2/);
+  assert.match(api, /UPDATE public\.community_events SET status=\$2/);
+  assert.match(api, /UPDATE public\.opportunities SET status=\$2/);
+  assert.match(api, /DELETE FROM public\.learning_content WHERE id=\$1/);
+  assert.doesNotMatch(api, /request\.json\(\)[\s\S]{0,300}role\s*=/);
+});
+
+test("admin API exposes read-only payment records and does not activate paid subscriptions", () => {
+  assert.match(api, /\/api\/admin\/payments/);
+  assert.match(api, /Payment status is read-only here/);
+  assert.doesNotMatch(api, /UPDATE public\.student_subscriptions SET status='active'/);
+});
+
+test("admin API supports moderation, support, curriculum and content management", () => {
+  for (const route of ["/api/admin/categories", "/api/admin/subjects", "/api/admin/content",
+    "/api/admin/questions", "/api/admin/posts", "/api/admin/support-tickets",
+    "/api/admin/events", "/api/admin/opportunities", "/api/admin/plans"]) {
+    assert.ok(api.includes(route), `missing admin route: ${route}`);
+  }
+});

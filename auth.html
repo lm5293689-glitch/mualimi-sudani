@@ -40,6 +40,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 <section class="panel">
 <h1>حساب الطالب</h1>
 <p class="subtitle">أنشئ حساباً أو سجّل الدخول للوصول إلى خدمات المنصة التعليمية.</p>
+<div style="margin:0 0 18px;padding:12px;background:#edf7f8;border:1px solid #cfe6e9;border-radius:10px"><strong>مساحة المشرف</strong><p style="margin:4px 0 9px;color:#68798a;font-size:13px">للوصول إلى أدوات إدارة المنصة.</p><a href="admin.html" style="display:block;text-align:center;background:#073b68;color:#fff;padding:10px;border-radius:8px;text-decoration:none;font-weight:bold">دخول المشرف ←</a></div>
 <div class="tabs">
 <button type="button" id="loginTab" class="active">تسجيل الدخول</button>
 <button type="button" id="signupTab">إنشاء حساب</button>
@@ -69,7 +70,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 
-const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const AUTH_URL = location.hostname === "feat-primary-navigation-hier.mualimi-sudani.pages.dev" ? "https://ep-ancient-term-bog2pe8f.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth" : "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
 const auth = createAuthClient(AUTH_URL);
 
 const form = document.getElementById("authForm");
