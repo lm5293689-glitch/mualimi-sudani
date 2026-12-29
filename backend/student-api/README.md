@@ -64,3 +64,7 @@ The API source now includes authenticated routes for:
 These routes depend on `database/migrations/20261229_community_opportunities_subscriptions.sql`, which has NOT been applied to Neon. The API has NOT been deployed or integration-tested. Do not deploy until migration review, profile provisioning, runtime tests, and authorization tests are complete.
 
 Paid checkout is intentionally absent. Paid plan prices remain unset; payment rows contain provider references only. Never store card data or activate paid entitlements from client redirects.
+
+
+## First-login profile provisioning
+`POST /api/me/profile` accepts only a display name. The API derives `auth_user_id` from the verified JWT subject, hard-codes the new role to `student`, and uses `ON CONFLICT DO NOTHING` so an existing role/profile is never overwritten. The browser cannot submit a profile ID or role. This inserts into `public.app_profiles` only; it does not modify Better Auth configuration or `neon_auth`. The endpoint is still untested and not deployed.
