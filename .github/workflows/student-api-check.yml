@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - feat/student-onboarding-schema
+      - feat/platform-expansion-v2
   pull_request:
     branches:
       - main
@@ -22,6 +23,8 @@ jobs:
         run: node --check backend/student-api/src/index.mjs
       - name: Validate package metadata
         run: node -e "JSON.parse(require('node:fs').readFileSync('backend/student-api/package.json', 'utf8'))"
+      - name: Run API security contract tests
+        run: npm test --prefix backend/student-api
       - name: Guard auth schema boundary
         run: |
           if grep -Eiq '^[[:space:]]*(CREATE|ALTER|DROP)[[:space:]]+[^;]*neon_auth([.]|[[:space:];])' database/migrations/*.sql; then
