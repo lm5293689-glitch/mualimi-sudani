@@ -1,0 +1,41 @@
+# Student API (development only)
+
+This is an initial authenticated API implementation for the isolated Neon development branch. It is not deployed and the static dashboard is not connected to it.
+
+## Routes
+
+- `GET /api/me` — authenticated profile and onboarding record.
+- `PUT /api/me/onboarding` — update a strict allowlist of onboarding fields.
+- `GET /api/me/support-tickets` — list tickets for the authenticated profile only.
+- `POST /api/me/support-tickets` — create a ticket owned by the authenticated profile.
+
+## Security properties
+
+- Every non-OPTIONS route requires a Managed Neon Auth JWT.
+- JWT signature and issuer are verified against injected `NEON_AUTH_JWKS_URL` and `NEON_AUTH_BASE_URL`.
+- The verified token `sub` resolves `public.app_profiles.auth_user_id`; owner IDs in request JSON are never used.
+- All SQL is parameterized and all student reads/writes are scoped to the server-resolved `app_profiles.id`.
+- Request bodies are bounded; responses are non-cacheable; CORS allows only the current Pages origin and local Wrangler preview origins.
+- No admin endpoints are implemented.
+
+## Local development — do not deploy yet
+
+1. Review the linked Neon project and explicitly link the CLI to the development branch `student-onboarding-dev`, never `production`.
+2. From this directory install dependencies and authenticate the Neon CLI.
+3. Pull only the development branch environment into a local ignored env file. Confirm the branch ID is `br-still-river-bocsy20e`.
+4. Run `npm run dev` and test against development-only accounts and data.
+5. Before deployment, verify the Neon Auth branch exposes the expected JWKS and issuer, and verify the exact token returned by the existing browser client using `auth.token()` / `data.token`.
+
+No credentials, environment files, tokens, or database URLs belong in Git. Never edit `neon_auth`. Do not run deploy until the branch target and auth token contract are confirmed.
+
+## Required tests before connecting the dashboard
+
+- Missing, malformed, expired and wrong-issuer bearer token -> 401.
+- Valid token with no matching application profile -> 409.
+- Two independent student accounts cannot read each other's onboarding or tickets.
+- Supplying another user's `student_id` or `auth_user_id` in a request cannot alter ownership.
+- Invalid values and oversized bodies are rejected.
+- Unsupported origins are rejected.
+- Database failures return a generic 500 without leaking SQL or credentials.
+
+The function uses only the application tables `public.app_profiles`, `public.student_onboarding`, and `public.student_support_tickets`. It does not create schema or perform migrations.
