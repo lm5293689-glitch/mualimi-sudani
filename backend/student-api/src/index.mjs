@@ -34,10 +34,36 @@ function json(data, status = 200, headers = new Headers()) {
 }
 
 async function readJson(request, maxBytes = 12_000) {
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).byteLength > maxBytes) {
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > maxBytes) {
     throw Object.assign(new Error("Payload too large"), { status: 413 });
   }
+  if (!request.body) throw Object.assign(new Error("Invalid JSON"), { status: 400 });
+  const reader = request.body.getReader();
+  const chunks = [];
+  let total = 0;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        await reader.cancel();
+        throw Object.assign(new Error("Payload too large"), { status: 413 });
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  const raw = new TextDecoder().decode(
+    chunks.reduce((all, chunk) => {
+      const joined = new Uint8Array(all.length + chunk.length);
+      joined.set(all);
+      joined.set(chunk, all.length);
+      return joined;
+    }, new Uint8Array()),
+  );
   try {
     return JSON.parse(raw);
   } catch {
