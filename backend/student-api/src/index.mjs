@@ -186,6 +186,123 @@ async function handle(request) {
     return json({ ticket: result.rows[0] }, 201, headers);
   }
 
+
+  // Public catalogue endpoints still require a valid student profile in this initial API version.
+  if (request.method === "GET" && path === "/api/events") {
+    const result = await pool.query(
+      "SELECT id, title, description, event_type, starts_at, ends_at, location, registration_url, capacity FROM public.community_events WHERE status = 'published' AND starts_at >= now() ORDER BY starts_at ASC LIMIT 100",
+    );
+    return json({ events: result.rows }, 200, headers);
+  }
+
+  if (request.method === "GET" && path === "/api/opportunities") {
+    const type = url.searchParams.get("type");
+    const allowedTypes = new Set(["job", "volunteer", "training", "scholarship"]);
+    if (type && !allowedTypes.has(type)) return json({ error: "Invalid opportunity type" }, 400, headers);
+    const result = await pool.query(
+      "SELECT id, opportunity_type, title, organization, description, location, source_url, application_url, deadline FROM public.opportunities WHERE status = 'published' AND ($1::text IS NULL OR opportunity_type = $1) AND (deadline IS NULL OR deadline >= now()) ORDER BY deadline ASC NULLS LAST, created_at DESC LIMIT 100",
+      [type || null],
+    );
+    return json({ opportunities: result.rows }, 200, headers);
+  }
+
+  if (request.method === "GET" && path === "/api/plans") {
+    const result = await pool.query(
+      "SELECT code, name, description, price_minor, currency, billing_interval FROM public.subscription_plans WHERE is_active = true ORDER BY CASE code WHEN 'free' THEN 0 WHEN 'student_plus' THEN 1 ELSE 2 END",
+    );
+    return json({ plans: result.rows }, 200, headers);
+  }
+
+  if (request.method === "GET" && path === "/api/community/posts") {
+    const result = await pool.query(
+      "SELECT p.id, p.title, p.body, p.category, p.created_at, a.full_name AS author_name FROM public.community_posts p JOIN public.app_profiles a ON a.id = p.author_id WHERE p.moderation_status = 'published' ORDER BY p.created_at DESC LIMIT 50",
+    );
+    return json({ posts: result.rows }, 200, headers);
+  }
+
+  if (request.method === "POST" && path === "/api/me/community-posts") {
+    const body = await readJson(request);
+    const title = typeof body?.title === "string" ? body.title.trim() : "";
+    const content = typeof body?.body === "string" ? body.body.trim() : "";
+    const category = body?.category ?? "general";
+    const categories = new Set(["general", "study", "clinical", "research", "events"]);
+    if (Object.keys(body || {}).some((key) => !["title", "body", "category"].includes(key)) ||
+        title.length < 3 || title.length > 180 || content.length < 3 || content.length > 12000 ||
+        !categories.has(category)) {
+      return json({ error: "Invalid community post" }, 422, headers);
+    }
+    const result = await pool.query(
+      "INSERT INTO public.community_posts (author_id, title, body, category) VALUES ($1, $2, $3, $4) RETURNING id, title, category, moderation_status, created_at",
+      [profile.id, title, content, category],
+    );
+    return json({ post: result.rows[0], notice: "Post submitted for moderation" }, 201, headers);
+  }
+
+  if (request.method === "GET" && path === "/api/study-buddies") {
+    const result = await pool.query(
+      "SELECT b.student_id, a.full_name, b.study_year, b.university, b.subjects, b.study_mode, b.availability_note FROM public.study_buddy_profiles b JOIN public.app_profiles a ON a.id = b.student_id WHERE b.is_visible = true AND b.student_id <> $1 ORDER BY b.updated_at DESC LIMIT 100",
+      [profile.id],
+    );
+    return json({ study_buddies: result.rows }, 200, headers);
+  }
+
+  if (request.method === "PUT" && path === "/api/me/study-buddy-profile") {
+    const body = await readJson(request);
+    const allowed = ["study_year", "university", "subjects", "study_mode", "availability_note", "is_visible"];
+    if (!body || typeof body !== "object" || Array.isArray(body) ||
+        Object.keys(body).some((key) => !allowed.includes(key))) {
+      return json({ error: "Invalid fields" }, 400, headers);
+    }
+    const studyYear = body.study_year ?? null;
+    const university = body.university == null ? null : String(body.university).trim();
+    const subjects = body.subjects ?? [];
+    const mode = body.study_mode ?? "both";
+    const note = body.availability_note == null ? null : String(body.availability_note).trim();
+    const visible = body.is_visible ?? false;
+    if ((studyYear !== null && (!Number.isInteger(studyYear) || studyYear < 1 || studyYear > 10)) ||
+        (university !== null && university.length > 200) ||
+        !Array.isArray(subjects) || subjects.length > 20 ||
+        subjects.some((s) => typeof s !== "string" || !s.trim() || s.length > 80) ||
+        !new Set(["online", "in_person", "both"]).has(mode) ||
+        (note !== null && note.length > 500) || typeof visible !== "boolean") {
+      return json({ error: "Invalid study-buddy profile values" }, 422, headers);
+    }
+    const result = await pool.query(
+      `INSERT INTO public.study_buddy_profiles
+        (student_id, study_year, university, subjects, study_mode, availability_note, is_visible, updated_at)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, now())
+       ON CONFLICT (student_id) DO UPDATE SET
+         study_year = EXCLUDED.study_year, university = EXCLUDED.university,
+         subjects = EXCLUDED.subjects, study_mode = EXCLUDED.study_mode,
+         availability_note = EXCLUDED.availability_note, is_visible = EXCLUDED.is_visible,
+         updated_at = now()
+       RETURNING student_id, study_year, university, subjects, study_mode, availability_note, is_visible, updated_at`,
+      [profile.id, studyYear, university, subjects.map((s) => s.trim()), mode, note, visible],
+    );
+    return json({ study_buddy_profile: result.rows[0] }, 200, headers);
+  }
+
+  if (request.method === "POST" && path === "/api/me/study-buddy-requests") {
+    const body = await readJson(request);
+    const recipientId = body?.recipient_id;
+    const message = body?.message == null ? null : String(body.message).trim();
+    if (Object.keys(body || {}).some((key) => !["recipient_id", "message"].includes(key)) ||
+        !positiveId(recipientId) || recipientId === profile.id ||
+        (message !== null && message.length > 1000)) {
+      return json({ error: "Invalid study-buddy request" }, 422, headers);
+    }
+    const result = await pool.query(
+      `INSERT INTO public.study_buddy_requests (requester_id, recipient_id, message)
+       SELECT $1, b.student_id, $3 FROM public.study_buddy_profiles b
+       WHERE b.student_id = $2 AND b.is_visible = true
+       ON CONFLICT (requester_id, recipient_id) DO NOTHING
+       RETURNING id, recipient_id, status, created_at`,
+      [profile.id, recipientId, message],
+    );
+    if (!result.rows[0]) return json({ error: "Recipient unavailable or request already exists" }, 409, headers);
+    return json({ request: result.rows[0] }, 201, headers);
+  }
+
   return json({ error: "Not found" }, 404, headers);
 }
 
