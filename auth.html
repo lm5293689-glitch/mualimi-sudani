@@ -70,7 +70,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 
-const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const AUTH_URL = location.hostname === "feat-primary-navigation-hier.mualimi-sudani.pages.dev" ? "https://ep-ancient-term-bog2pe8f.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth" : "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
 const auth = createAuthClient(AUTH_URL);
 
 const form = document.getElementById("authForm");
