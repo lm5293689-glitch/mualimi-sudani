@@ -1,0 +1,30 @@
+name: Student API checks
+
+on:
+  push:
+    branches:
+      - feat/student-onboarding-schema
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  syntax-and-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check API JavaScript syntax
+        run: node --check backend/student-api/src/index.mjs
+      - name: Validate package metadata
+        run: node -e "JSON.parse(require('node:fs').readFileSync('backend/student-api/package.json', 'utf8'))"
+      - name: Guard auth schema boundary
+        run: |
+          if grep -Eiq '(^|[[:space:]])(CREATE|ALTER|DROP)[[:space:]].*neon_auth|neon_auth\.' database/migrations/*.sql; then
+            echo "Migration must not modify neon_auth"
+            exit 1
+          fi
