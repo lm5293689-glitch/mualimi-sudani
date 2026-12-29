@@ -47,3 +47,20 @@ No credentials, environment files, tokens, or database URLs belong in Git. Never
 - Database failures return a generic 500 without leaking SQL or credentials.
 
 The function uses only the application tables `public.app_profiles`, `public.student_onboarding`, and `public.student_support_tickets`. It does not create schema or perform migrations.
+
+
+## Community and opportunities API (development schema pending)
+The API source now includes authenticated routes for:
+- `GET /api/events` — published upcoming events/workshops.
+- `POST /api/me/event-registrations` — register the authenticated student; event capacity is checked while locking the event row.
+- `GET /api/opportunities?type=job|volunteer|training|scholarship` — published opportunities only.
+- `GET /api/community/posts` — published, moderated forum posts only.
+- `POST /api/me/community-posts` — submit a post into the pending moderation queue.
+- `GET /api/study-buddies` — opt-in visible study-buddy profiles only; no email is returned.
+- `PUT /api/me/study-buddy-profile` — create/update the authenticated student's opt-in profile.
+- `POST /api/me/study-buddy-requests` — request contact with a visible study-buddy profile.
+- `GET /api/plans` and `GET /api/me/subscription` — plan catalogue and current subscription status.
+
+These routes depend on `database/migrations/20261229_community_opportunities_subscriptions.sql`, which has NOT been applied to Neon. The API has NOT been deployed or integration-tested. Do not deploy until migration review, profile provisioning, runtime tests, and authorization tests are complete.
+
+Paid checkout is intentionally absent. Paid plan prices remain unset; payment rows contain provider references only. Never store card data or activate paid entitlements from client redirects.
