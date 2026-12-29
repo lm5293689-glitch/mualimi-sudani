@@ -112,7 +112,7 @@ async function handle(request) {
 
   // Safe first-login provisioning: the verified JWT subject is the only identity key.
   // The client may provide a display name, but can never choose a profile ID or role.
-  if (request.method === "POST" && (new URL(request.url).pathname.replace(/\\/$/, "") || "/") === "/api/me/profile") {
+  if (request.method === "POST" && (new URL(request.url).pathname.replace(/\/$/, "") || "/") === "/api/me/profile") {
     const body = await readJson(request);
     const fullName = typeof body?.full_name === "string" ? body.full_name.trim() : "";
     if (!body || typeof body !== "object" || Array.isArray(body) ||
