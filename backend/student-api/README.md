@@ -18,6 +18,14 @@ This is an initial authenticated API implementation for the isolated Neon develo
 - Request bodies are bounded; responses are non-cacheable; CORS allows only the current Pages origin and local Wrangler preview origins.
 - No admin endpoints are implemented.
 
+## Verified branch facts (2026-12-29)
+
+- The isolated Neon branch `student-onboarding-dev` has Managed Better Auth enabled; its JWKS and issuer base URL are present.
+- Its trusted origin list includes `https://mualimi-sudani.pages.dev`; localhost is enabled.
+- The `public.app_profiles` table exists with the expected `id`, `auth_user_id`, `full_name`, `email`, and `role` columns, but currently contains no rows. Until an approved profile-provisioning flow exists, authenticated users without a matching row receive 409 by design.
+- The current root `auth.html` still points to the production Auth URL. Do not use that page to obtain development-branch tokens; do not change its Auth target until a deliberate dev/prod environment strategy is implemented.
+- No Neon Function is deployed on the development branch yet.
+
 ## Local development — do not deploy yet
 
 1. Review the linked Neon project and explicitly link the CLI to the development branch `student-onboarding-dev`, never `production`.
