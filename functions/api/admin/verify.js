@@ -22,7 +22,7 @@ export async function onRequestPost({ request }) {
     ].join("; ");
     const verified = await fetch(AUTH_URL + "/get-session", {
       method: "GET",
-      headers: { "Cookie": cookie, "Accept": "application/json" },
+      headers: { "Cookie": cookie, "Accept": "application/json", "Origin": "https://mualimi-sudani.pages.dev" },
       redirect: "error",
       cf: { cacheTtl: 0 }
     });
