@@ -30,10 +30,10 @@ card('🧬','التخصصات الطبية','التخصصات وامتحانات
   card('1️⃣','Part 1','الجزء الأول',resources()),card('2️⃣','Part 2','الجزء الثاني',resources())
  ]))
 ]),
-card('📚','المكتبات الطبية','المكتبات حسب المرحلة والتخصص',[
- card('📘','مكتبة Preclinical','كتب العلوم الأساسية',resources()),card('🩺','مكتبة Clerkship','مراجع الفروع السريرية',resources()),card('🎓','مكتبة الزمالات','مراجع الامتحانات المهنية',resources()),card('🧬','مكتبة التخصصات','مراجع التخصصات',resources()),card('📝','بنك الامتحانات','أسئلة وامتحانات',resources()),card('🎧','المحاضرات والملخصات','مصادر صوتية وملخصات',resources())
-]),
-card('🎓','الزمالات والامتحانات المهنية','المسارات الأمريكية والبريطانية',[
+card('📚','المكتبات الورقية','مكتبة ١ ومكتبة ٢',[
+ card('📗','مكتبة ١','المحتوى الورقي الأول',[]),
+ card('📘','مكتبة ٢','المحتوى الورقي الثاني',[])
+]),card('🎓','الزمالات والامتحانات المهنية','المسارات الأمريكية والبريطانية',[
  card('🇺🇸','الزمالة الأمريكية · USMLE','المسار الأمريكي',[
   card('1️⃣','Step 1','العلوم الأساسية',resources()),card('2️⃣','Step 2 CK','المعرفة السريرية',resources()),card('3️⃣','Step 3','التطبيق السريري',resources())
  ]),
@@ -47,24 +47,51 @@ card('🏷️','عروض التخفيضات','العروض والخصومات ا
 card('💳','الاشتراكات والدفع','الخطط المجانية والمدفوعة',[
  card('🆓','الخطة المجانية','الخدمات المتاحة',[],'plans.html'),card('⭐','الخطط المدفوعة','مزايا الاشتراك',[],'plans.html')
 ]),
-card('💬','المجتمع والفعاليات','التواصل والأنشطة التعليمية',[
- card('💬','المنتدى','نقاشات علمية',[],'community.html#forum'),card('📅','الورش والفعاليات','ورش ومؤتمرات',[],'community.html#events'),card('🤝','زميل دراسة','شريك مذاكرة',[],'community.html#study-buddy'),card('📢','الإعلانات الرسمية','إعلانات موثقة',[],'community.html#official')
+card('💬','المنتدى العلمي','مساحة النقاشات الطبية والأكاديمية',[
+ card('🗣️','النقاشات العلمية','موضوعات ومناقشات الطلاب والأطباء',[]),
+ card('📌','قواعد المنتدى','إرشادات المشاركة والنشر',[])
 ]),
-card('💼','المسار المهني','العمل والتطوع والتطوير',[
- card('💼','فرص العمل','وظائف وتدريب',[],'career.html#jobs'),card('💚','التطوع','مبادرات وحملات',[],'career.html#volunteer'),card('🎓','الدراسات العليا','برامج الدراسات العليا',[],'services.html#postgraduate'),card('📰','المجلات الطبية','أبحاث ودوريات',[],'services.html#journals'),card('🤖','اسأل سنير','مساعد تعليمي',[],'ai.html')
-])
+card('📅','الفعاليات والورش','الندوات والورش والمؤتمرات الطبية',[
+ card('📅','الفعاليات القادمة','مواعيد وروابط التسجيل',[]),
+ card('🧑‍🏫','الورش التدريبية','ورش المهارات والبحث العلمي',[])
+]),
+card('🤝','زميل دراسة','البحث عن شريك مذاكرة',[
+ card('👥','ملفات زملاء الدراسة','الملفات المتاحة للتواصل الاختياري',[]),
+ card('✉️','طلبات التواصل','طلبات الزمالة الدراسية',[])
+]),
+card('📢','الإعلانات الرسمية','إعلانات الجهات الطبية والتعليمية',[
+ card('🏛️','المجلس الطبي السوداني','الإعلانات والتنويهات الرسمية',[]),
+ card('🎓','مجلس التخصصات الطبية','إعلانات التدريب والامتحانات',[])
+]),
+card('💼','فرص العمل','الوظائف الطبية والصحية والمنظمات',[
+ card('🩺','الوظائف الطبية والصحية','فرص الأطباء والكوادر الصحية',[]),
+ card('🌍','وظائف المنظمات والصحة العامة','فرص MEAL وM&E والصحة العامة',[])
+]),
+card('💚','التطوع','الفرص والمبادرات التطوعية',[
+ card('🤲','فرص التطوع','مبادرات صحية وإنسانية',[]),
+ card('🩺','الحملات الطبية','حملات ومبادرات ميدانية',[])
+]),
+card('🎓','الدراسات العليا','برامج الماجستير والدكتوراه والتخصص',[
+ card('📚','برامج الماجستير','الجامعات وشروط القبول والمواعيد',[]),
+ card('🔬','برامج الدكتوراه والبحث','الفرص البحثية وبرامج الدكتوراه',[])
+]),
+card('📰','المجلات الطبية','الدوريات والأبحاث الطبية المحكمة',[
+ card('📖','المجلات حسب التخصص','فهرس المجلات الطبية',[]),
+ card('🔎','قواعد البيانات العلمية','مصادر البحث والفهرسة',[])
+]),
+card('🤖','اسأل سنير','المساعد التعليمي الطبي',[],'ai.html')
 ];
-let stack=[{title:'الأقسام الرئيسية',items:data}],current=data;
+let stack=[{title:'الأقسام الرئيسية',items:data}],current=data;\nhistory.replaceState({level:1},'',location.pathname+location.search);
 const itemsEl=document.getElementById('items'),titleEl=document.getElementById('pageTitle'),hintEl=document.getElementById('pageHint'),crumbs=document.getElementById('crumbs'),back=document.getElementById('backBtn'),search=document.getElementById('search');
 function render(){
  const level=stack[stack.length-1];current=level.items;titleEl.textContent=level.title;hintEl.textContent=current.length?'اختر أيقونة لعرض الأيقونات التابعة لها فقط.':'هذا القسم جاهز لاستقبال المحتوى المعتمد.';
  crumbs.innerHTML=stack.map((s,i)=>'<button type="button" data-level="'+i+'">'+s.title+'</button>').join(' ← ');
- crumbs.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{stack=stack.slice(0,Number(btn.dataset.level)+1);render()}));
+ crumbs.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{stack=stack.slice(0,Number(btn.dataset.level)+1);history.replaceState({level:stack.length},'',location.pathname+location.search+(stack.length>1?'#browse/'+encodeURIComponent(stack[stack.length-1].title):''));render()}));
  back.hidden=stack.length===1;itemsEl.innerHTML='';
  const q=search.value.trim().toLowerCase();
  const shown=current.filter(x=>(x.title+' '+x.desc).toLowerCase().includes(q));
- shown.forEach((item)=>{const a=document.createElement(item.url?'a':'button');a.className='card';if(item.url)a.href=item.url;else a.type='button';a.innerHTML='<div class="emoji">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.desc+'</p>';if(!item.url)a.addEventListener('click',()=>{if(item.children.length){stack.push({title:item.title,items:item.children});search.value='';render()}else{itemsEl.innerHTML='<div class="empty">سيُضاف المحتوى إلى هذا القسم بعد اعتماده من الإدارة.</div>'}});itemsEl.appendChild(a)});
- if(!shown.length)itemsEl.innerHTML='<div class="empty">لا توجد نتائج في هذا المستوى.</div>';
+ shown.forEach((item)=>{const a=document.createElement(item.url?'a':'button');a.className='card';if(item.url)a.href=item.url;else a.type='button';a.innerHTML='<div class="emoji">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.desc+'</p>';if(!item.url)a.addEventListener('click',()=>{stack.push({title:item.title,items:item.children||[]});history.pushState({level:stack.length},'',location.pathname+location.search+'#browse/'+encodeURIComponent(item.title));search.value='';render();});itemsEl.appendChild(a)});
+ if(!shown.length)itemsEl.innerHTML='<div class="empty">'+(current.length?'لا توجد نتائج في هذا المستوى.':'لا توجد ملفات أو مواد منشورة في هذا القسم حتى الآن.')+'</div>';
 }
-back.addEventListener('click',()=>{if(stack.length>1)stack.pop();render()});search.addEventListener('input',render);render();
+back.addEventListener('click',()=>{if(stack.length>1)history.back()});window.addEventListener('popstate',event=>{const target=Math.max(1,Number(event.state?.level)||stack.length-1);stack=stack.slice(0,Math.min(target,stack.length));render()});search.addEventListener('input',render);render();
 </script></body></html>
