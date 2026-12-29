@@ -10,6 +10,7 @@ for (const key of requiredEnv) {
 const allowedOrigins = new Set([
   "https://mualimi-sudani.pages.dev",
   "https://feat-platform-expansion-v2.mualimi-sudani.pages.dev",
+  "https://feat-primary-navigation-hier.mualimi-sudani.pages.dev",
   "http://localhost:8788",
   "http://127.0.0.1:8788",
 ]);
