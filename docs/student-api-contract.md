@@ -70,3 +70,7 @@ All SQL must use parameterized statements. Every student query must include an o
 - `GET /api/plans`, `GET /api/me/subscription`: plan catalogue and subscription state.
 
 Schema source: `database/migrations/20261229_community_opportunities_subscriptions.sql`. Migration is not applied. Routes are not deployed or integration-tested. Payment checkout and entitlement activation are intentionally not implemented pending provider selection and verified webhook design.
+
+
+## First-login profile provisioning
+`POST /api/me/profile` accepts only a display name. The API derives `auth_user_id` from the verified JWT subject, hard-codes the new role to `student`, and uses `ON CONFLICT DO NOTHING` so an existing role/profile is never overwritten. The browser cannot submit a profile ID or role. This inserts into `public.app_profiles` only; it does not modify Better Auth configuration or `neon_auth`. The endpoint is still untested and not deployed.
