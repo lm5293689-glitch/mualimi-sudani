@@ -30,7 +30,7 @@ async function getModels() {
 
 export default async function handler(req, res) {
   if (!["GET", "POST"].includes(req.method)) return reply(res, 405, { error: "method_not_allowed" });
-  if (!isAllowedOrigin(req)) return reply(res, 403, { error: "origin_not_allowed" });
+  if (req.headers.origin && !isAllowedOrigin(req)) return reply(res, 403, { error: "origin_not_allowed" });
   if (!await authenticate(req)) return reply(res, 401, { error: "سجّل الدخول أولاً لاستخدام اسأل سنير." });
 
   if (req.method === "GET") {
