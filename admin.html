@@ -82,6 +82,7 @@ $("loginForm").addEventListener("submit",async e=>{
   const password=$("password").value;
   const result=await auth.signIn.email({email,password});
   if(result?.error)throw result.error;
+  if(result?.data?.error)throw result.data.error;
   await check(result);
  }catch(e){
   console.error("Admin password sign-in failed",e);
