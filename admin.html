@@ -33,8 +33,23 @@
 <article class="card"><h2>💳 الخطط والمدفوعات</h2><p>مراجعة الخطط والاشتراكات والمدفوعات.</p><a class="btn alt" href="plans.html">معاينة الاشتراكات</a></article>
 <article class="card"><h2>🏷️ عروض التخفيضات</h2><p>إدارة الخصومات وفتراتها.</p><a class="btn alt" href="offers.html">معاينة العروض</a></article>
 <article class="card"><h2>🎓 الزمالات الطبية</h2><p>إدارة مسارات USMLE وMRCP وMRCS وMRCOG.</p><a class="btn alt" href="fellowships.html">فتح الزمالات</a></article>
-<article class="card"><h2>👥 حسابات المشرفين</h2><p>اعتماد طلبات الانضمام وتعيين أدوار الإدارة والمحررين.</p><span class="muted">تفعيل التغييرات الإدارية يتطلب واجهة خادم محمية قبل نشرها.</span></article>
+<article class="card"><h2>👥 إدارة الناشرين</h2><p>إضافة ناشرين وتحديد أقسام النشر وإيقاف الصلاحيات.</p><button class="btn" type="button" id="openPublishers">إدارة الناشرين</button></article>
 </div>
+<section class="card" id="publisherManagement" style="margin-top:18px">
+<h2>إدارة الناشرين وصلاحياتهم</h2>
+<p class="muted">لا يمكن الوصول لهذه الواجهة إلا بعد تحقق الخادم من حساب المدير الرئيسي. يجب أن يكون للناشر حساب Neon بالبريد نفسه حتى يتمكن من تسجيل الدخول.</p>
+<form id="publisherForm">
+<div class="field"><label for="publisherEmail">البريد الإلكتروني للناشر</label><input id="publisherEmail" type="email" required placeholder="publisher@example.com"></div>
+<strong>الأقسام المسموح بالنشر فيها</strong>
+<div id="permissionChoices" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:12px 0">
+<label><input type="checkbox" value="books"> الكتب والمراجع</label><label><input type="checkbox" value="summaries"> الملخصات</label><label><input type="checkbox" value="audio"> المحاضرات الصوتية</label><label><input type="checkbox" value="video"> المحاضرات المصورة</label><label><input type="checkbox" value="exams"> الامتحانات</label><label><input type="checkbox" value="osce"> التدريب السريري وOSCE</label><label><input type="checkbox" value="events"> الورش والفعاليات</label><label><input type="checkbox" value="jobs"> فرص العمل</label><label><input type="checkbox" value="announcements"> الإعلانات الرسمية</label>
+</div>
+<button class="btn" id="addPublisherButton" type="submit">إضافة الناشر / تحديث صلاحياته</button>
+<button class="btn alt" id="refreshPublishers" type="button">تحديث القائمة</button>
+<div id="publisherMessage" class="message" role="status" aria-live="polite"></div>
+</form>
+<div style="overflow-x:auto;margin-top:18px"><table style="width:100%;border-collapse:collapse;min-width:650px"><thead><tr><th style="padding:9px;background:#edf3f7">البريد</th><th style="padding:9px;background:#edf3f7">الصلاحيات</th><th style="padding:9px;background:#edf3f7">الحالة</th><th style="padding:9px;background:#edf3f7">إجراء</th></tr></thead><tbody id="publisherRows"><tr><td colspan="4" style="padding:12px">جارٍ تحميل الناشرين...</td></tr></tbody></table></div>
+</section>
 </section>
 </main><footer>© 2026 معلمي السوداني</footer>
 <script type="module">
@@ -115,7 +130,51 @@ async function signOutAdmin(){
   buttons.forEach(button=>button.disabled=false);
  }
 }
+
 $("logoutButton").addEventListener("click",signOutAdmin);
+const permissionNames={books:"الكتب",summaries:"الملخصات",audio:"الصوتيات",video:"الفيديو",exams:"الامتحانات",osce:"OSCE",events:"الفعاليات",jobs:"الوظائف",announcements:"الإعلانات"};
+const publisherMessage=$("publisherMessage");
+function publisherNotice(message,type="error"){publisherMessage.textContent=message;publisherMessage.className="message show "+type;}
+async function publisherRequest(method="GET",body){
+ const sessionResult=await auth.getSession();
+ const session=sessionResult?.data?.session||sessionResult?.session;
+ if(!session?.token) throw new Error("انتهت الجلسة؛ سجّل الدخول مجدداً.");
+ const response=await fetch("/api/publishers",{method,headers:{"Authorization":"Bearer "+session.token,"Content-Type":"application/json","Accept":"application/json"},credentials:"same-origin",cache:"no-store",body:body?JSON.stringify(body):undefined});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok) throw new Error(response.status===403?"غير مصرح: هذه الوظيفة للمدير الرئيسي فقط.":data.error||"تعذر تنفيذ الطلب.");
+ return data;
+}
+async function loadPublishers(){
+ const tbody=$("publisherRows");tbody.innerHTML='<tr><td colspan="4" style="padding:12px">جارٍ تحميل القائمة...</td></tr>';
+ try{
+  const data=await publisherRequest("GET");
+  tbody.replaceChildren();
+  if(!data.publishers?.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=4;td.textContent="لا يوجد ناشرون بعد.";td.style.padding="12px";tr.append(td);tbody.append(tr);return;}
+  for(const p of data.publishers){
+   const tr=document.createElement("tr");
+   for(const value of [p.email,(p.permissions||[]).map(x=>permissionNames[x]||x).join("، "),p.is_active?"نشط":"موقوف"]){const td=document.createElement("td");td.textContent=value;td.style.padding="10px";td.style.borderBottom="1px solid #e2eaf0";tr.append(td);}
+   const action=document.createElement("td");action.style.padding="8px";
+   const edit=document.createElement("button");edit.className="btn alt";edit.type="button";edit.textContent="تعديل الصلاحيات";edit.addEventListener("click",()=>{ $("publisherEmail").value=p.email;document.querySelectorAll("#permissionChoices input").forEach(x=>x.checked=(p.permissions||[]).includes(x.value));window.scrollTo({top:$("publisherManagement").offsetTop,behavior:"smooth"});});
+   const deactivate=document.createElement("button");deactivate.className="btn";deactivate.type="button";deactivate.textContent=p.is_active?"إيقاف":"إعادة تفعيل";deactivate.style.marginInlineStart="6px";deactivate.disabled=!p.is_active;
+   deactivate.addEventListener("click",async()=>{if(!confirm("هل تريد إيقاف صلاحيات هذا الناشر؟"))return;try{await publisherRequest("PATCH",{id:p.id,action:"deactivate"});publisherNotice("تم إيقاف الناشر.","success");await loadPublishers();}catch(e){publisherNotice(e.message);}});
+   action.append(edit,deactivate);tr.append(action);tbody.append(tr);
+  }
+ }catch(e){tbody.innerHTML='<tr><td colspan="4" style="padding:12px">تعذر تحميل القائمة. '+String(e.message).replace(/[<>]/g,"")+'</td></tr>';}
+}
+$("publisherForm").addEventListener("submit",async e=>{
+ e.preventDefault();const button=$("addPublisherButton");button.disabled=true;
+ try{
+  const email=$("publisherEmail").value.trim().toLowerCase();
+  const permissions=[...document.querySelectorAll("#permissionChoices input:checked")].map(x=>x.value);
+  await publisherRequest("POST",{email,permissions});
+  publisherNotice("تم حفظ الناشر وصلاحياته. يجب أن يستخدم حساب Neon بالبريد نفسه.","success");
+  $("publisherForm").reset();await loadPublishers();
+ }catch(e){publisherNotice(e.message);}
+ finally{button.disabled=false;}
+});
+$("refreshPublishers").addEventListener("click",loadPublishers);
+$("openPublishers").addEventListener("click",()=>{ $("publisherManagement").scrollIntoView({behavior:"smooth"});loadPublishers();});
+
 if(new URLSearchParams(location.search).has("logged_out"))show("تم تسجيل الخروج. أدخل بيانات المشرف لتسجيل الدخول مجدداً.","success");
 check();
 </script></body></html>
