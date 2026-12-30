@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       headers: {
         Cookie: cookie,
         Accept: "application/json",
-        Origin: origin,
+        Origin: "https://mualimi-sudani.pages.dev",
       },
       redirect: "error",
       cache: "no-store",
