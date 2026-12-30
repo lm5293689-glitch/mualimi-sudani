@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
-<title id="title">معلمي السوداني</title><desc id="desc">شعار تعليمي بكتاب مفتوح وقبعة تخرج ونجمة</desc>
-<defs><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b9ca0"/><stop offset="1" stop-color="#073b68"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#c58b21"/></linearGradient></defs>
-<g transform="translate(450 125)">
-<path d="M-185 40 Q-95 -5 0 48 Q95 -5 185 40 L185 135 Q90 92 0 145 Q-90 92 -185 135Z" fill="url(#teal)" stroke="#07536c" stroke-width="8"/>
-<path d="M0 48V145" stroke="#fff" stroke-width="7"/><path d="M-155 60Q-85 35 -28 70M155 60Q85 35 28 70" fill="none" stroke="#dff7f3" stroke-width="8" stroke-linecap="round"/>
-<path d="M-135 -48L0 -105 135 -48 0 4Z" fill="#073b68" stroke="url(#gold)" stroke-width="7"/>
-<path d="M105 -36V15Q105 40 125 48" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><circle cx="125" cy="52" r="10" fill="url(#gold)"/>
-<path d="M0 -150L12 -125 40 -115 12 -105 0 -80 -12 -105 -40 -115 -12 -125Z" fill="url(#gold)"/>
-<path d="M-220 140Q-110 195 0 170Q110 195 220 140" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
-</g>
-<text x="450" y="290" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="58" font-weight="bold" fill="#073b68">معلمي السوداني</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="t d">
+<title id="t">شعار معلمي السوداني</title><desc id="d">شعار يجمع الطب والتعليم والكتاب وسماعة الطبيب وقبعة التخرج</desc>
+<defs><linearGradient id="navy" x2="1" y2="1"><stop stop-color="#0b4778"/><stop offset="1" stop-color="#06284e"/></linearGradient><linearGradient id="teal" x2="0" y2="1"><stop stop-color="#19a5a3"/><stop offset="1" stop-color="#08747d"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffd46a"/><stop offset="1" stop-color="#d89413"/></linearGradient></defs>
+<path d="M80 150 Q60 68 140 36 M440 150 Q460 68 380 36" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><path d="M100 145 Q84 76 152 48 M420 145 Q436 76 368 48" fill="none" stroke="#0d8990" stroke-width="4" stroke-linecap="round"/>
+<path d="M165 54 L260 12 L355 54 L260 91 Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="4"/><path d="M354 54 V100" stroke="url(#gold)" stroke-width="4"/><path d="M354 100 q-12 12 0 24 q12 -12 0 -24" fill="url(#gold)"/>
+<path d="M145 115 C100 110 93 165 127 191 L200 250 M375 115 C420 110 427 165 393 191 L320 250" fill="none" stroke="url(#navy)" stroke-width="13" stroke-linecap="round"/><circle cx="145" cy="115" r="9" fill="#0a3c69"/><circle cx="375" cy="115" r="9" fill="#0a3c69"/>
+<path d="M145 215 L260 286 L375 215 L355 290 Q260 330 165 290 Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="5"/><path d="M260 285 Q202 240 145 260 L145 215 Q206 190 260 237 Q314 190 375 215 L375 260 Q318 240 260 285Z" fill="url(#teal)" stroke="#fff" stroke-width="4"/><path d="M260 238 V285" stroke="#fff" stroke-width="4"/>
+<path d="M260 107 L260 215 M260 120 C215 116 214 158 260 164 C306 170 305 208 260 213" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><path d="M260 102 C240 83 218 96 227 112 C235 127 260 139 260 139 C260 139 285 127 293 112 C302 96 280 83 260 102Z" fill="#fff" opacity=".95"/>
+<path d="M94 178 L132 178 L145 160 L159 196 L175 151 L190 178 L215 178 M426 178 L388 178 L375 160 L361 196 L345 151 L330 178 L305 178" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
+<text x="260" y="342" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="34" font-weight="bold" fill="#082f58">معلمي السوداني</text></svg>
