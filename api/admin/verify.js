@@ -30,9 +30,10 @@ export default async function handler(req, res) {
 
   try {
     const cookieValue = encodeURIComponent(token);
+    // Neon Managed Better Auth uses the neon-auth cookie prefix.
     const cookie = [
-      "better-auth.session_token=" + cookieValue,
-      "__Secure-better-auth.session_token=" + cookieValue,
+      "neon-auth.session_token=" + cookieValue,
+      "__Secure-neon-auth.session_token=" + cookieValue,
     ].join("; ");
 
     const verification = await fetch(AUTH_URL + "/get-session", {
