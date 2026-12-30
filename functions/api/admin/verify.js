@@ -20,20 +20,25 @@ export async function onRequestPost({request,env}){
   if(token.length<40||token.length>8192||/[;\r\n]/.test(token))return reply({authorized:false,error:"invalid_session"},401);
   if(!env.DATABASE_URL)return reply({authorized:false,error:"admin_verification_not_configured"},503);
 
+  let payload;
   try{
-    const {payload}=await jwtVerify(token,JWKS,{issuer:AUTH_ISSUER,algorithms:["EdDSA"]});
+    const verified=await jwtVerify(token,JWKS,{issuer:AUTH_ISSUER,algorithms:["EdDSA"]});
+    payload=verified.payload;
     if(typeof payload.sub!=="string"||!payload.sub)return reply({authorized:false},401);
+  }catch(error){
+    console.warn("Admin JWT verification rejected",error?.name||"JWTError");
+    return reply({authorized:false,error:"invalid_session"},401);
+  }
+
+  try{
     const sql=neon(env.DATABASE_URL);
-    const rows=await sql`SELECT email,full_name,role,is_super_admin
-      FROM public.app_profiles
-      WHERE auth_user_id=${payload.sub}
-      LIMIT 1`;
+    const rows=await sql`SELECT email,full_name,role,is_super_admin FROM public.app_profiles WHERE auth_user_id=${payload.sub} LIMIT 1`;
     const profile=rows[0];
     const authorized=Boolean(profile&&profile.role==="admin"&&profile.is_super_admin===true&&String(profile.email||"").toLowerCase()==="aloooosh.m.k@gmail.com");
     if(!authorized)return reply({authorized:false,error:"admin_access_required"},403);
     return reply({authorized:true,user:{email:profile.email,name:profile.full_name||profile.email,role:"admin"}});
   }catch(error){
-    console.error("Admin JWT/profile verification failed",error?.name||"UnknownError");
-    return reply({authorized:false,error:"session_verification_failed"},401);
+    console.error("Admin profile lookup failed",error?.name||"DatabaseError");
+    return reply({authorized:false,error:"admin_verification_unavailable"},503);
   }
 }
