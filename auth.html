@@ -117,16 +117,16 @@ async function signOutAndVerify() {
 async function refreshSession() {
   try {
     const result = await auth.getSession();
-    const session = result?.data?.session;
-    const user = result?.data?.user || session?.user;
-    if (user) {
-      // Replace the login page in browser history so returning from platform sections
-      // does not send an already signed-in student back to the login screen.
-      window.location.replace("index.html");
-      return;
-    }
+    if (result?.error) throw result.error;
+    const session = result?.data?.session || result?.session;
+    const user = result?.data?.user || result?.user || session?.user;
+    if (!session || !user) return false;
+    // Only enter the platform after Neon confirms a real session.
+    window.location.replace("index.html");
+    return true;
   } catch (error) {
     console.error("Session check failed", error);
+    return false;
   }
 }
 document.getElementById("headerLogoutButton").addEventListener("click", async () => {
@@ -185,15 +185,11 @@ form.addEventListener("submit", async (event) => {
       showMessage("تم إنشاء الحساب. إذا طُلب منك تأكيد البريد الإلكتروني، راجع صندوق الوارد.", "success");
       setMode("login");
     } else {
-      await auth.signIn.email({ email, password });
-      showMessage("تم تسجيل الدخول بنجاح.", "success");
-      await refreshSession();
-      if (accountBox.style.display !== "block") {
-        form.style.display = "none";
-        document.querySelector(".tabs").style.display = "none";
-        accountBox.style.display = "block";
-        accountEmail.textContent = email;
-      }
+      const signInResult = await auth.signIn.email({ email, password });
+      if (signInResult?.error) throw signInResult.error;
+      if (signInResult?.data?.error) throw signInResult.data.error;
+      const entered = await refreshSession();
+      if (!entered) throw new Error("Sign-in returned without an active Neon session");
     }
   } catch (error) {
     console.error("Authentication error", error);
