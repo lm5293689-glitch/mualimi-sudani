@@ -1,10 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 360" role="img" aria-labelledby="t d">
-<title id="t">شعار معلمي السوداني</title><desc id="d">شعار يجمع الطب والتعليم والكتاب وسماعة الطبيب وقبعة التخرج</desc>
-<defs><linearGradient id="navy" x2="1" y2="1"><stop stop-color="#0b4778"/><stop offset="1" stop-color="#06284e"/></linearGradient><linearGradient id="teal" x2="0" y2="1"><stop stop-color="#19a5a3"/><stop offset="1" stop-color="#08747d"/></linearGradient><linearGradient id="gold" x2="1" y2="1"><stop stop-color="#ffd46a"/><stop offset="1" stop-color="#d89413"/></linearGradient></defs>
-<path d="M80 150 Q60 68 140 36 M440 150 Q460 68 380 36" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/><path d="M100 145 Q84 76 152 48 M420 145 Q436 76 368 48" fill="none" stroke="#0d8990" stroke-width="4" stroke-linecap="round"/>
-<path d="M165 54 L260 12 L355 54 L260 91 Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="4"/><path d="M354 54 V100" stroke="url(#gold)" stroke-width="4"/><path d="M354 100 q-12 12 0 24 q12 -12 0 -24" fill="url(#gold)"/>
-<path d="M145 115 C100 110 93 165 127 191 L200 250 M375 115 C420 110 427 165 393 191 L320 250" fill="none" stroke="url(#navy)" stroke-width="13" stroke-linecap="round"/><circle cx="145" cy="115" r="9" fill="#0a3c69"/><circle cx="375" cy="115" r="9" fill="#0a3c69"/>
-<path d="M145 215 L260 286 L375 215 L355 290 Q260 330 165 290 Z" fill="url(#navy)" stroke="url(#gold)" stroke-width="5"/><path d="M260 285 Q202 240 145 260 L145 215 Q206 190 260 237 Q314 190 375 215 L375 260 Q318 240 260 285Z" fill="url(#teal)" stroke="#fff" stroke-width="4"/><path d="M260 238 V285" stroke="#fff" stroke-width="4"/>
-<path d="M260 107 L260 215 M260 120 C215 116 214 158 260 164 C306 170 305 208 260 213" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><path d="M260 102 C240 83 218 96 227 112 C235 127 260 139 260 139 C260 139 285 127 293 112 C302 96 280 83 260 102Z" fill="#fff" opacity=".95"/>
-<path d="M94 178 L132 178 L145 160 L159 196 L175 151 L190 178 L215 178 M426 178 L388 178 L375 160 L361 196 L345 151 L330 178 L305 178" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/>
-<text x="260" y="342" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="34" font-weight="bold" fill="#082f58">معلمي السوداني</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" role="img" aria-labelledby="title desc">
+<title id="title">خلفية معلمي السوداني الطبية التعليمية</title><desc id="desc">سماعة طبيب فوق كتب طبية على اليسار وقبعة تخرج فوق الكتب على اليمين مع تخطيط قلب في المنتصف</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9edfa"/><stop offset=".48" stop-color="#f8fcff"/><stop offset="1" stop-color="#c6e2f4"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#125b91"/><stop offset="1" stop-color="#052c55"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffdc76"/><stop offset="1" stop-color="#c88b18"/></linearGradient>
+ <linearGradient id="book" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d8e6ef"/></linearGradient>
+ <filter id="blur"><feGaussianBlur stdDeviation="24"/></filter>
+ <filter id="shadow"><feGaussianBlur stdDeviation="9"/></filter>
+</defs>
+<rect width="1600" height="600" fill="url(#bg)"/>
+<g opacity=".23" filter="url(#blur)"><circle cx="210" cy="120" r="105" fill="#fff"/><circle cx="490" cy="210" r="90" fill="#75b9d6"/><circle cx="1160" cy="120" r="130" fill="#fff"/><circle cx="1440" cy="240" r="90" fill="#83b8d4"/></g>
+<g opacity=".2" fill="#668ba3"><rect x="120" y="45" width="60" height="200" rx="9"/><rect x="205" y="15" width="34" height="230" rx="8"/><path d="M1330 35h20v170h-20zM1360 35h90v18h-90z"/></g>
+<!-- left medical books -->
+<g transform="translate(-35 365)">
+ <ellipse cx="265" cy="180" rx="330" ry="38" fill="#416b82" opacity=".2" filter="url(#shadow)"/>
+ <rect x="0" y="92" width="510" height="90" rx="12" fill="url(#book)" stroke="#8eaec3" stroke-width="7"/>
+ <path d="M0 100h510v18H0z" fill="#0b4778"/><path d="M28 133h430" stroke="#b8ccd8" stroke-width="5"/>
+ <rect x="28" y="18" width="455" height="80" rx="12" fill="url(#blue)" stroke="#d8a53b" stroke-width="6"/>
+ <path d="M50 35h400" stroke="#6ca9c7" stroke-width="5"/><text x="250" y="76" font-size="28" text-anchor="middle" fill="#fff" font-family="Arial">MEDICAL SCIENCES</text>
+ <rect x="-8" y="174" width="530" height="34" rx="9" fill="#0b4778"/>
+</g>
+<!-- stethoscope -->
+<g fill="none" stroke="url(#blue)" stroke-width="23" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M65 95 C60 210 130 250 215 250 C295 250 320 195 320 145"/>
+ <path d="M65 95 C20 50 0 85 15 130"/>
+ <path d="M320 145 C340 205 365 225 400 240"/>
+</g>
+<g fill="none" stroke="#a8d7ec" stroke-width="7" opacity=".9"><path d="M65 95 C60 210 130 250 215 250 C295 250 320 195 320 145"/></g>
+<circle cx="407" cy="251" r="47" fill="url(#blue)" stroke="#c5e4f3" stroke-width="12"/><circle cx="407" cy="251" r="25" fill="#d9eaf3" stroke="#8aaec1" stroke-width="7"/>
+<!-- center ECG -->
+<path d="M480 315 H655 L690 270 L720 365 L760 195 L805 420 L850 280 L885 315 H1100" fill="none" stroke="#3e9ed2" stroke-width="9" opacity=".62" stroke-linejoin="round" stroke-linecap="round"/>
+<!-- right stacked books -->
+<g transform="translate(1160 365)">
+ <ellipse cx="250" cy="180" rx="290" ry="35" fill="#416b82" opacity=".18" filter="url(#shadow)"/>
+ <rect x="0" y="110" width="470" height="75" rx="9" fill="url(#book)" stroke="#9bb8c9" stroke-width="6"/>
+ <path d="M0 119h470" stroke="#0c4777" stroke-width="12"/>
+ <rect x="25" y="42" width="430" height="72" rx="9" fill="url(#blue)" stroke="#d7a43c" stroke-width="5"/>
+ <path d="M42 55h390" stroke="#6eaac9" stroke-width="5"/>
+ <rect x="0" y="180" width="500" height="28" rx="8" fill="#0b4778"/>
+</g>
+<!-- graduation cap -->
+<g transform="translate(1390 160)">
+ <path d="M-230 20 L0 -85 L235 20 L0 125Z" fill="#052d58" stroke="url(#gold)" stroke-width="8"/>
+ <path d="M-130 72 Q0 145 130 72 L110 150 Q0 210 -110 150Z" fill="url(#blue)"/>
+ <path d="M205 20 V150 Q205 185 180 195" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+ <circle cx="178" cy="198" r="12" fill="url(#gold)"/>
+</g>
+<!-- bottom ribbon -->
+<path d="M0 545 Q350 600 700 555 T1600 545 V600 H0Z" fill="#062f58" opacity=".96"/>
+<path d="M0 545 Q350 600 700 555 T1600 545" fill="none" stroke="url(#gold)" stroke-width="8"/>
+</svg>
