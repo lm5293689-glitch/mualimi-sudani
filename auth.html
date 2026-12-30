@@ -107,20 +107,45 @@ function friendlyError(error) {
   if (/password/i.test(raw) && /length|short/i.test(raw)) return "كلمة المرور قصيرة؛ استخدم 8 أحرف على الأقل.";
   return "تعذر إكمال العملية. تحقق من البيانات واتصال الإنترنت، ثم حاول مرة أخرى.";
 }
+async function routeAuthenticatedUser(session, userEmail = "") {
+  const token = session?.token;
+  if (!token) { window.location.replace("index.html"); return true; }
+  try {
+    const response = await fetch("/api/admin/verify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      credentials: "same-origin",
+      cache: "no-store",
+      body: JSON.stringify({ sessionToken: token })
+    });
+    const result = await response.json().catch(() => ({}));
+    if (response.ok && result.authorized === true) { window.location.replace("admin.html"); return true; }
+    if (response.status === 401 || response.status === 403) { window.location.replace("index.html"); return true; }
+    // The API is needed only to route admins. Keep ordinary student sign-in working
+    // if the server-side admin check is temporarily unavailable.
+    if (response.status >= 500 && userEmail.toLowerCase() !== "aloooosh.m.k@gmail.com") {
+      window.location.replace("index.html");
+      return true;
+    }
+    if (response.status >= 500 && userEmail.toLowerCase() === "aloooosh.m.k@gmail.com") {
+      window.location.replace("admin.html");
+      return true;
+    }
+    showMessage("تم تسجيل الدخول، لكن تعذر التحقق من صلاحيات الإدارة. تحقق من إعداد DATABASE_URL في Cloudflare Pages.");
+    return false;
+  } catch (error) {
+    console.error("Admin role check failed", error);
+    showMessage("تم تسجيل الدخول، لكن تعذر الاتصال بخدمة التحقق من صلاحيات الإدارة.");
+    return false;
+  }
+}
 async function refreshSession() {
   try {
     const result = await auth.getSession();
     const session = result?.data?.session;
     const user = result?.data?.user || session?.user;
-    if (user) {
-      // Replace the login page in browser history so returning from platform sections
-      // does not send an already signed-in student back to the login screen.
-      window.location.replace("index.html");
-      return;
-    }
-  } catch (error) {
-    console.error("Session check failed", error);
-  }
+    if (user) await routeAuthenticatedUser(session, user.email || "");
+  } catch (error) { console.error("Session check failed", error); }
 }
 forgotPasswordButton.addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
@@ -162,8 +187,9 @@ form.addEventListener("submit", async (event) => {
     } else {
       await auth.signIn.email({ email, password });
       showMessage("تم تسجيل الدخول بنجاح.", "success");
-      await refreshSession();
-      if (accountBox.style.display !== "block") {
+      const sessionResult = await auth.getSession();
+      const routed = await routeAuthenticatedUser(sessionResult?.data?.session, email);
+      if (!routed && accountBox.style.display !== "block") {
         form.style.display = "none";
         document.querySelector(".tabs").style.display = "none";
         accountBox.style.display = "block";

@@ -42,7 +42,7 @@ const auth=createAuthClient(AUTH_URL);
 const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
 function deny(text){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");show(text);}
-function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من رابط الدخول المؤقت وجلسة Neon ودور المشرف على الخادم.";}
+function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من جلسة Neon وصلاحية المشرف من جهة الخادم.";}
 async function check(){
  try{
   const result=await auth.getSession();
@@ -57,8 +57,8 @@ async function check(){
   });
   const verified=await response.json().catch(()=>({}));
   if(!response.ok||verified.authorized!==true||!verified.user){
-   await auth.signOut().catch(()=>{});
-   deny(response.status===403?"هذا الحساب غير مفوض لدخول بوابة المشرفين.":"تعذر التحقق من رابط الدخول. اطلب رابطاً جديداً.");
+   if(response.status===401||response.status===403)await auth.signOut().catch(()=>{});
+   deny(response.status===403?"هذا الحساب غير مفوض لدخول بوابة المشرفين.":response.status>=500?"خدمة التحقق غير مهيأة بعد. يرجى ضبط DATABASE_URL في Cloudflare Pages ثم إعادة المحاولة.":"تعذر التحقق من الجلسة. اطلب رابطاً جديداً.");
    return;
   }
   allow(verified.user||user);
