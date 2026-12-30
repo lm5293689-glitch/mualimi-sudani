@@ -1,4 +1,4 @@
-const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neonauth.tech/neondb/auth";
+const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
 const ALLOWED_ORIGINS = new Set([
   "https://mualimi-sudani.vercel.app",
   "https://mualimi-sudani-alooooshmk-6487.vercel.app",
@@ -40,7 +40,7 @@ export default async function handler(req, res) {
       headers: {
         Cookie: cookie,
         Accept: "application/json",
-        Origin: "https://mualimi-sudani.pages.dev",
+        Origin: "https://mualimi-sudani.vercel.app",
       },
       redirect: "error",
       cache: "no-store",
