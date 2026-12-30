@@ -107,6 +107,15 @@ function friendlyError(error) {
   if (/password/i.test(raw) && /length|short/i.test(raw)) return "كلمة المرور قصيرة؛ استخدم 8 أحرف على الأقل.";
   return "تعذر إكمال العملية. تحقق من البيانات واتصال الإنترنت، ثم حاول مرة أخرى.";
 }
+async function signOutAndVerify() {
+  const result = await auth.signOut();
+  if (result?.error) throw result.error;
+  const check = await auth.getSession();
+  if (check?.error) throw check.error;
+  const session = check?.data?.session || check?.session;
+  const user = check?.data?.user || session?.user;
+  if (session || user) throw new Error("The authentication session is still active.");
+}
 async function refreshSession() {
   try {
     const result = await auth.getSession();
@@ -126,7 +135,7 @@ document.getElementById("headerLogoutButton").addEventListener("click", async ()
   const button = document.getElementById("headerLogoutButton");
   button.disabled = true;
   try {
-    await auth.signOut();
+    await signOutAndVerify();
     accountBox.style.display = "none";
     form.style.display = "block";
     document.querySelector(".tabs").style.display = "grid";
@@ -197,7 +206,7 @@ form.addEventListener("submit", async (event) => {
 });
 document.getElementById("studentAccountLogoutButton").addEventListener("click", async () => {
   try {
-    await auth.signOut();
+    await signOutAndVerify();
     accountBox.style.display = "none";
     form.style.display = "block";
     document.querySelector(".tabs").style.display = "grid";
