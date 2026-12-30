@@ -115,6 +115,7 @@ async function signOutAndVerify() {
     throw new Error("Neon session is still active after sign-out");
   }
 }
+const OWNER_EMAIL = "aloooosh.m.k@gmail.com";
 async function refreshSession() {
   try {
     const result = await auth.getSession();
@@ -122,7 +123,26 @@ async function refreshSession() {
     const session = result?.data?.session || result?.session;
     const user = result?.data?.user || result?.user || session?.user;
     if (!session || !user) return false;
-    // Only enter the platform after Neon confirms a real session.
+    const signedEmail = String(user.email || "").trim().toLowerCase();
+    if (signedEmail === OWNER_EMAIL) {
+      const token = session.token;
+      if (typeof token !== "string" || token.length < 16) {
+        showMessage("تعذر التحقق من جلسة المدير. سجّل الدخول مجدداً.");
+        return false;
+      }
+      const response = await fetch("/api/admin/verify", {
+        method: "POST",
+        headers: {"Content-Type":"application/json","Accept":"application/json","Authorization":"Bearer "+token},
+        credentials:"same-origin",cache:"no-store"
+      });
+      const verified = await response.json().catch(()=>({}));
+      if (!response.ok || verified.authorized !== true) {
+        showMessage("هذا البريد لم يجتز تحقق المدير الرئيسي. تواصل مع إدارة المنصة.");
+        return false;
+      }
+      window.location.replace("admin.html");
+      return true;
+    }
     window.location.replace("index.html");
     return true;
   } catch (error) {
