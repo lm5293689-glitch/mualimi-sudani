@@ -38,15 +38,18 @@
 </section>
 </main><footer>© 2026 معلمي السوداني</footer>
 <script type="module">
-import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
+import { createAuthClient } from "https://esm.sh/@neon/auth";
 const AUTH_URL="https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
 const auth=createAuthClient(AUTH_URL);
 const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
 function deny(text){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");show(text);}
 async function signOutAndVerify(){
- const result=await auth.signOut();
- if(result?.error)throw result.error;
+ await auth.signOut();
+ const verification=await auth.getSession();
+ if(verification?.data?.session||verification?.session){
+  throw new Error("Neon session is still active after sign-out");
+ }
 }
 async function check(){
  try{
