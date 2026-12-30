@@ -5,7 +5,7 @@
 </style></head><body>
 <header><b>🎓 معلمي السوداني</b><nav><a href="#browse">الأقسام التعليمية</a><a href="auth.html">حساب الطالب</a><a href="admin.html">بوابة المشرفين</a><button id="mainLogoutButton" type="button">تسجيل الخروج</button></nav></header>
 <section class="hero"><h1>بوابتك المتكاملة للتعليم الطبي</h1><p>التعليم الطبي والمجتمع والتطوير المهني في مكان واحد</p><input id="search" placeholder="ابحث في القسم المفتوح فقط..."></section>
-<main class="wrap"><section class="section" id="browse"><h2 id="pageTitle">الأقسام الرئيسية</h2><p class="muted" id="pageHint">اختر قسماً لعرض مستواه التالي فقط.</p><div class="crumbs" id="crumbs"></div><button class="back" id="backBtn" hidden>← رجوع للمستوى السابق</button><div class="grid" id="items"></div></section></main>
+<main class="wrap"><section class="section" id="browse"><h2 id="pageTitle">الأقسام الرئيسية</h2><p class="muted" id="pageHint">التوزيع الأكاديمي المعروض مبدئي وتنظيمي، وليس خطة جامعة رسمية معتمدة. اختر قسماً لعرض مستواه التالي فقط.</p><div class="crumbs" id="crumbs"></div><button class="back" id="backBtn" hidden>← رجوع للمستوى السابق</button><div class="grid" id="items"></div></section></main>
 <footer>© 2026 معلمي السوداني · منصة تعليمية ومهنية للطلاب والأطباء</footer>
 <script>
 const card=(icon,title,desc,children=[],url=null)=>({icon,title,desc,children,url});
@@ -20,10 +20,8 @@ card('📚','Preclinical','السنوات الأساسية',[
   ]))
  ]))
 ]),
-card('🩺','Clinical Clerkship','السنوات السريرية',[
- ...[4,5,6].map(y=>card('🎓','السنة '+['','','','', 'الرابعة','الخامسة','السادسة'][y],'الفروع السريرية',[
-  ...[['Medicine','الطب الباطني','🩺'],['Surgery','الجراحة العامة','🏥'],['Paediatrics','طب الأطفال','🧒'],['Obstetrics & Gynaecology','التوليد وأمراض النساء','🤰'],['Orthopaedics','جراحة العظام','🦴'],['Psychiatry','الطب النفسي','🧠'],['Emergency Medicine','طب الطوارئ','🚑'],['Family Medicine','طب الأسرة','🏡'],['Community Medicine','طب المجتمع','🌍'],['Ophthalmology','طب العيون','👁️'],['ENT','الأنف والأذن والحنجرة','👂'],['Dermatology','الأمراض الجلدية','🧴'],['Anaesthesia','التخدير','💉'],['Radiology','الأشعة','🩻'],['Urology','المسالك البولية','🩺'],['Neurosurgery','جراحة المخ والأعصاب','🧠'],['Cardiothoracic Surgery','جراحة القلب والصدر','❤️'],['Plastic Surgery','جراحة التجميل','🩹'],['Vascular Surgery','جراحة الأوعية','🩸'],['Oncology','الأورام','🎗️'],['Geriatrics','طب المسنين','👴'],['Rehabilitation Medicine','الطب الطبيعي والتأهيل','♿'],['Palliative Medicine','الرعاية التلطيفية','🌿'],['Pathology','علم الأمراض','🔬']].map(b=>card(b[2],b[0],b[1],resources()))
- ]))
+card('🩺','Clinical Clerkship','السنة الرابعة — تنظيم مبدئي غير معتمد رسمياً',[
+ ...[['Medicine','الطب الباطني','🩺'],['Paediatrics','طب الأطفال','🧒'],['Surgery','الجراحة','🏥'],['Obstetrics & Gynaecology','التوليد وأمراض النساء','🤰']].map(b=>card(b[2],b[0],b[1],resources()))
 ]),
 card('🧬','التخصصات الطبية','التخصصات وامتحانات Part 1 وPart 2',[
  ...[['Internal Medicine','الطب الباطني'],['General Surgery','الجراحة العامة'],['Paediatrics','طب الأطفال'],['Obstetrics & Gynaecology','التوليد وأمراض النساء'],['Orthopaedics','جراحة العظام'],['Psychiatry','الطب النفسي'],['Emergency Medicine','طب الطوارئ'],['Family Medicine','طب الأسرة'],['Community Medicine','طب المجتمع'],['Ophthalmology','طب العيون'],['ENT','الأنف والأذن والحنجرة'],['Dermatology','الأمراض الجلدية'],['Anaesthesia','التخدير'],['Radiology','الأشعة'],['Urology','المسالك البولية'],['Neurosurgery','جراحة المخ والأعصاب'],['Cardiology','أمراض القلب'],['Neurology','طب الأعصاب'],['Nephrology','أمراض الكلى'],['Respiratory Medicine','أمراض الصدر'],['Gastroenterology','الجهاز الهضمي'],['Endocrinology','الغدد الصماء'],['Oncology','الأورام'],['Pathology','علم الأمراض'],['Clinical Pharmacology','علم الأدوية السريري'],['Public Health','الصحة العامة'],['Haematology','أمراض الدم'],['Infectious Diseases','الأمراض المعدية']].map(s=>card('🩺',s[0],s[1],[
