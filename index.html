@@ -63,18 +63,17 @@ card('📰','المجلات الطبية','أبحاث ودوريات',[],'servic
 card('🤖','اسأل سنير','مساعد تعليمي',[],'ai.html')
 ];
 let stack=[{title:'الأقسام الرئيسية',items:data}],current=data;
-const itemsEl=document.getElementById('items'),titleEl=document.getElementById('pageTitle'),hintEl=document.getElementById('pageHint'),crumbs=document.getElementById('crumbs'),back=document.getElementById('backBtn'),search=document.getElementById('search');
+const itemsEl=document.getElementById('items'),titleEl=document.getElementById('pageTitle'),hintEl=document.getElementById('pageHint'),crumbs=document.getElementById('crumbs'),back=document.getElementById('backBtn');
 function render(){
  const level=stack[stack.length-1];current=level.items;document.body.classList.toggle('sublevel',stack.length>1);titleEl.textContent=level.title;hintEl.textContent=current.length?'اختر أيقونة لعرض الأيقونات التابعة لها فقط.':'هذا القسم جاهز لاستقبال المحتوى المعتمد.';
  crumbs.innerHTML=stack.map((s,i)=>'<button type="button" data-level="'+i+'">'+s.title+'</button>').join(' ← ');
  crumbs.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{stack=stack.slice(0,Number(btn.dataset.level)+1);render()}));
  back.hidden=stack.length===1;itemsEl.innerHTML='';
- const q=search.value.trim().toLowerCase();
- const shown=current.filter(x=>(x.title+' '+x.desc).toLowerCase().includes(q));
- shown.forEach((item)=>{const a=document.createElement(item.url?'a':'button');a.className='card';if(item.url)a.href=item.url;else a.type='button';a.innerHTML='<div class="emoji">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.desc+'</p>';if(!item.url)a.addEventListener('click',()=>{if(item.children.length){stack.push({title:item.title,items:item.children});search.value='';history.pushState({level:stack.length-1},'', '#section-'+encodeURIComponent(item.title));render()}else{itemsEl.innerHTML='<div class="empty">سيُضاف المحتوى إلى هذا القسم بعد اعتماده من الإدارة.</div>'}});itemsEl.appendChild(a)});
+ const shown=current;
+ shown.forEach((item)=>{const a=document.createElement(item.url?'a':'button');a.className='card';if(item.url)a.href=item.url;else a.type='button';a.innerHTML='<div class="emoji">'+item.icon+'</div><h3>'+item.title+'</h3><p>'+item.desc+'</p>';if(!item.url)a.addEventListener('click',()=>{if(item.children.length){stack.push({title:item.title,items:item.children});history.pushState({level:stack.length-1},'', '#section-'+encodeURIComponent(item.title));render()}else{itemsEl.innerHTML='<div class="empty">سيُضاف المحتوى إلى هذا القسم بعد اعتماده من الإدارة.</div>'}});itemsEl.appendChild(a)});
  if(!shown.length)itemsEl.innerHTML='<div class="empty">لا توجد نتائج في هذا المستوى.</div>';
 }
-back.addEventListener('click',()=>{if(stack.length>1){stack.pop();history.pushState({level:stack.length-1},'',stack.length===1?'#browse':'#section-'+encodeURIComponent(stack[stack.length-1].title));}render()});window.addEventListener('popstate',()=>{const target=history.state?.level;if(Number.isInteger(target)&&target>=0)stack=stack.slice(0,target+1);else stack=[{title:'الأقسام الرئيسية',items:data}];render()});search.addEventListener('input',render);render();
+back.addEventListener('click',()=>{if(stack.length>1){stack.pop();history.pushState({level:stack.length-1},'',stack.length===1?'#browse':'#section-'+encodeURIComponent(stack[stack.length-1].title));}render()});window.addEventListener('popstate',()=>{const target=history.state?.level;if(Number.isInteger(target)&&target>=0)stack=stack.slice(0,target+1);else stack=[{title:'الأقسام الرئيسية',items:data}];render()});render();
 </script><script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 const mainAuth=createAuthClient("https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth");
