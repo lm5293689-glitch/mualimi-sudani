@@ -36,8 +36,8 @@
 </section>
 </main><footer>© 2026 معلمي السوداني</footer>
 <script type="module">
-import { createAuthClient } from "https://esm.sh/@neon/auth";
-const AUTH_URL="https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+import { createAuthClient } from "https://esm.sh/@neon/neon-js/auth";
+const AUTH_URL="https://ep-nameless-leaf-bo7uny6x.c-11.us-east-2.aws.neon.tech/neondb";
 const auth=createAuthClient(AUTH_URL);
 const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
@@ -49,10 +49,11 @@ async function check(){
   if(result?.error)throw result.error;
   const session=result?.data?.session||result?.session;
   const user=result?.data?.user||session?.user;
-  if(!session)return;
+  const token=session?.token||null;
+  if(!session||!token)return;
   const response=await fetch("/api/admin/verify",{
    method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-   credentials:"same-origin",cache:"no-store",body:JSON.stringify({})
+   credentials:"same-origin",cache:"no-store",body:JSON.stringify({sessionToken:token})
   });
   const verified=await response.json().catch(()=>({}));
   if(!response.ok||verified.authorized!==true||!verified.user){
