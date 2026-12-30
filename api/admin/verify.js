@@ -24,7 +24,7 @@ export default async function handler(req, res) {
     ? (() => { try { return JSON.parse(req.body); } catch { return null; } })()
     : req.body;
   const token = typeof body?.sessionToken === "string" ? body.sessionToken.trim() : "";
-  if (token.length < 16 || token.length > 2048 || /[;\\r\\n]/.test(token)) {
+  if (token.length < 16 || token.length > 2048 || /[;\r\n]/.test(token)) {
     return res.status(401).json({ authorized: false, error: "invalid_session_token" });
   }
 
