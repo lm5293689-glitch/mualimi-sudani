@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" role="img" aria-labelledby="title desc">
+<title id="title">معلمي السوداني</title><desc id="desc">شعار تعليمي بكتاب مفتوح وقبعة تخرج ونجمة</desc>
+<defs><linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#0b9ca0"/><stop offset="1" stop-color="#073b68"/></linearGradient><linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe7a0"/><stop offset="1" stop-color="#c58b21"/></linearGradient></defs>
+<g transform="translate(450 125)">
+<path d="M-185 40 Q-95 -5 0 48 Q95 -5 185 40 L185 135 Q90 92 0 145 Q-90 92 -185 135Z" fill="url(#teal)" stroke="#07536c" stroke-width="8"/>
+<path d="M0 48V145" stroke="#fff" stroke-width="7"/><path d="M-155 60Q-85 35 -28 70M155 60Q85 35 28 70" fill="none" stroke="#dff7f3" stroke-width="8" stroke-linecap="round"/>
+<path d="M-135 -48L0 -105 135 -48 0 4Z" fill="#073b68" stroke="url(#gold)" stroke-width="7"/>
+<path d="M105 -36V15Q105 40 125 48" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/><circle cx="125" cy="52" r="10" fill="url(#gold)"/>
+<path d="M0 -150L12 -125 40 -115 12 -105 0 -80 -12 -105 -40 -115 -12 -125Z" fill="url(#gold)"/>
+<path d="M-220 140Q-110 195 0 170Q110 195 220 140" fill="none" stroke="url(#gold)" stroke-width="8" stroke-linecap="round"/>
+</g>
+<text x="450" y="290" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="58" font-weight="bold" fill="#073b68">معلمي السوداني</text>
+</svg>
