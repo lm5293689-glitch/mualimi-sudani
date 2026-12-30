@@ -3,7 +3,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f7fb;color:#19324b;font-family:Arial,Tahoma,sans-serif;line-height:1.7}header{background:#073b68;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}header a{color:#fff;text-decoration:none}.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.header-logout{border:1px solid #ffffff88;background:#ffffff18;color:#fff;border-radius:8px;padding:8px 12px;font-weight:bold;cursor:pointer}.wrap{max-width:1150px;margin:25px auto;padding:0 16px}.panel{max-width:480px;margin:35px auto;background:white;border:1px solid #e1e9ef;border-radius:14px;padding:23px;box-shadow:0 8px 28px #173b5812}.panel h1{color:#073b68;margin:0 0 6px;font-size:23px}.muted{color:#68798a;font-size:13px}.field{margin:14px 0}.field label{display:block;font-weight:bold;margin-bottom:5px}.field input{width:100%;padding:12px;border:1px solid #ccd8e1;border-radius:9px;font-size:16px}.btn{display:inline-block;background:#087e91;color:#fff;border:0;border-radius:8px;padding:10px 15px;font-weight:bold;text-decoration:none;cursor:pointer}.btn:disabled{opacity:.55}.btn.alt{background:#edf3f7;color:#073b68}.wide{width:100%;margin-top:10px}.message{display:none;margin-top:14px;padding:12px;border-radius:9px;font-size:14px}.message.show{display:block}.error{background:#fff0f0;color:#a32929}.success{background:#e9f7ef;color:#176b3a}.warning{background:#fff5df;color:#76551b;padding:13px 16px;border-radius:10px;margin-bottom:18px}.hero{background:linear-gradient(120deg,#073b68,#087e91);color:#fff;padding:22px;border-radius:14px;margin-bottom:18px}.hero h1{margin:0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:#fff;border:1px solid #e1e9ef;border-radius:13px;padding:17px}.card h2{font-size:18px;color:#073b68;margin:0 0 8px}.card p{color:#68798a;font-size:14px;margin:0 0 12px}.hidden{display:none!important}.request{margin-top:24px;border-top:1px solid #e2eaf0;padding-top:16px}footer{text-align:center;color:#718096;padding:25px}@media(max-width:760px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:440px){.grid{grid-template-columns:1fr}}
 </style></head><body>
-<header><strong>🎓 معلمي السوداني · بوابة المشرفين</strong><div class="header-actions"><button class="header-logout" id="loginLogoutButton" type="button">تسجيل الخروج</button><a href="index.html">العودة للمنصة ←</a></div></header>
+<header><strong>🎓 معلمي السوداني · بوابة المشرفين</strong></header>
 <main class="wrap">
 <section id="loginPanel" class="panel">
 <h1>تسجيل دخول المشرف</h1><p class="muted">سجّل الدخول بالبريد وكلمة المرور المسجلين في حساب Neon المعتمد. صلاحية الإدارة تُفحص على الخادم ولا تُمنح بمجرد تسجيل الدخول.</p>
@@ -91,10 +91,10 @@ $("loginForm").addEventListener("submit",async e=>{
 });
 $("resetButton").addEventListener("click",async()=>{
  const email=$("email").value.trim().toLowerCase();
- if(email!=="aloooosh.m.k@gmail.com"){show("أدخل البريد الإلكتروني المعتمد للمشرف أولاً.");return;}
+ if(!email){show("أدخل البريد الإلكتروني لحساب المشرف أولاً.");$("email").focus();return;}
  const button=$("resetButton");button.disabled=true;
  try{
-  const result=await auth.requestPasswordReset({email,redirectTo:window.location.origin+"/reset-password.html"});
+  const result=await auth.requestPasswordReset({email,redirectTo:window.location.origin+"/reset-password.html?return=admin"});
   if(result?.error)throw result.error;
   show("إذا كان الحساب موجوداً، فستصلك رسالة آمنة لإعادة تعيين كلمة المرور. تحقق من الوارد والرسائل غير المرغوب فيها.","success");
  }catch(e){console.error("Admin password reset request failed",e);show("تعذر إرسال رابط الاستعادة. تحقق من إعدادات البريد في Neon.");}
@@ -105,6 +105,7 @@ async function signOutAdmin(){
  buttons.forEach(button=>button.disabled=true);
  try{
   await signOutAndVerify();
+  $("email").value="";$("password").value="";
   location.replace("admin.html?logged_out=1");
  }catch(e){
   console.error("Admin sign-out failed",e);
@@ -112,7 +113,7 @@ async function signOutAdmin(){
   buttons.forEach(button=>button.disabled=false);
  }
 }
-$("loginLogoutButton").addEventListener("click",signOutAdmin);
 $("logoutButton").addEventListener("click",signOutAdmin);
+if(new URLSearchParams(location.search).has("logged_out"))show("تم تسجيل الخروج. أدخل بيانات المشرف لتسجيل الدخول مجدداً.","success");
 check();
 </script></body></html>
