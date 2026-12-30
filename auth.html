@@ -70,6 +70,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 
 const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const APP_ORIGIN = "https://mualimi-sudani.vercel.app";
 const auth = createAuthClient(AUTH_URL);
 
 const form = document.getElementById("authForm");
@@ -156,10 +157,12 @@ forgotPasswordButton.addEventListener("click", async () => {
   }
   forgotPasswordButton.disabled = true;
   try {
-    await auth.requestPasswordReset({
+    const result = await auth.requestPasswordReset({
       email,
-      redirectTo: `${window.location.origin}/reset-password.html`
+      redirectTo: `${APP_ORIGIN}/reset-password.html`
     });
+    if (result?.error) throw result.error;
+    if (result?.data?.error) throw result.data.error;
     showMessage("إذا كان البريد مسجلاً، فستصلك رسالة تحتوي رابط إعادة تعيين كلمة المرور. تحقق من الوارد والرسائل غير المرغوب فيها.", "success");
   } catch (error) {
     console.error("Password reset request failed", error);

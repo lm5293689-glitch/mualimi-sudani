@@ -40,6 +40,7 @@
 <script type="module">
 import { createAuthClient } from "https://esm.sh/@neon/auth";
 const AUTH_URL="https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+const APP_ORIGIN="https://mualimi-sudani.vercel.app";
 const auth=createAuthClient(AUTH_URL);
 const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
@@ -95,7 +96,7 @@ $("resetButton").addEventListener("click",async()=>{
  if(!email){show("أدخل البريد الإلكتروني لحساب المشرف أولاً.");$("email").focus();return;}
  const button=$("resetButton");button.disabled=true;
  try{
-  const result=await auth.requestPasswordReset({email,redirectTo:window.location.origin+"/reset-password.html?return=admin"});
+  const result=await auth.requestPasswordReset({email,redirectTo:APP_ORIGIN+"/reset-password.html?return=admin"});
   if(result?.error)throw result.error;
   show("إذا كان الحساب موجوداً، فستصلك رسالة آمنة لإعادة تعيين كلمة المرور. تحقق من الوارد والرسائل غير المرغوب فيها.","success");
  }catch(e){console.error("Admin password reset request failed",e);show("تعذر إرسال رابط الاستعادة. تحقق من إعدادات البريد في Neon.");}
