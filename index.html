@@ -74,4 +74,24 @@ function render(){
  if(!shown.length)itemsEl.innerHTML='<div class="empty">لا توجد نتائج في هذا المستوى.</div>';
 }
 back.addEventListener('click',()=>{if(stack.length>1){stack.pop();history.pushState({level:stack.length-1},'',stack.length===1?'#browse':'#section-'+encodeURIComponent(stack[stack.length-1].title));}render()});window.addEventListener('popstate',()=>{const target=history.state?.level;if(Number.isInteger(target)&&target>=0)stack=stack.slice(0,target+1);else stack=[{title:'الأقسام الرئيسية',items:data}];render()});search.addEventListener('input',render);render();
-</script><script type="module">\nimport { createAuthClient } from "https://esm.sh/@neon/auth";\nconst mainAuth=createAuthClient("https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth");\ndocument.getElementById("mainLogoutButton").addEventListener("click",async()=>{const b=document.getElementById("mainLogoutButton");b.disabled=true;try{await mainAuth.signOut();alert("تم تسجيل الخروج بنجاح.");location.href="index.html";}catch(e){console.error("Main sign-out failed",e);alert("تعذر تسجيل الخروج. تحقق من الاتصال ثم حاول مجدداً.");}finally{b.disabled=false;}});\n</script></body></html>
+</script><script type="module">\nimport { createAuthClient } from "https://esm.sh/@neon/auth";\nconst mainAuth=createAuthClient("https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth");\nasync function signOutMainAndVerify(){
+ const result=await mainAuth.signOut();
+ if(result?.error)throw result.error;
+ const check=await mainAuth.getSession();
+ if(check?.error)throw check.error;
+ const session=check?.data?.session||check?.session;
+ const user=check?.data?.user||session?.user;
+ if(session||user)throw new Error("The authentication session is still active.");
+}
+document.getElementById("mainLogoutButton").addEventListener("click",async()=>{
+ const b=document.getElementById("mainLogoutButton");b.disabled=true;
+ try{
+  await signOutMainAndVerify();
+  alert("تم تسجيل الخروج بنجاح.");
+  location.replace("auth.html?logged_out=1");
+ }catch(e){
+  console.error("Main sign-out failed",e);
+  alert("لم يكتمل تسجيل الخروج أو ما زالت الجلسة نشطة. تحقق من الاتصال ثم أعد المحاولة.");
+  b.disabled=false;
+ }
+});\n</script></body></html>
