@@ -1,14 +1,24 @@
-const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
+import { createRemoteJWKSet, jwtVerify } from "jose";
+
+const AUTH_ISSUER = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech";
+const JWKS = createRemoteJWKSet(new URL(
+  "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth/.well-known/jwks.json"
+));
+
+// This immutable Neon user ID is the only account allowed into the owner dashboard.
+const OWNER_USER_ID = "53bb61c4-6e15-43b5-a9fd-66169336d396";
+const OWNER_EMAIL = "aloooosh.m.k@gmail.com";
 const ALLOWED_ORIGINS = new Set([
   "https://mualimi-sudani.vercel.app",
   "https://mualimi-sudani-alooooshmk-6487.vercel.app",
   "https://mualimi-sudani-git-main-alooooshmk-6487.vercel.app",
-  "https://mualimi-sudani.pages.dev",
+  "https://mualimi-sudani-cjxflcvbf-alooooshmk-6487.vercel.app",
+  "https://mualimi-sudani.pages.dev"
 ]);
 
 export default async function handler(req, res) {
-  res.setHeader("Cache-Control", "no-store");
-  res.setHeader("Vary", "Origin");
+  res.setHeader("Cache-Control", "no-store, private");
+  res.setHeader("Vary", "Origin, Authorization");
 
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -20,54 +30,41 @@ export default async function handler(req, res) {
     return res.status(403).json({ authorized: false, error: "origin_not_allowed" });
   }
 
-  const body = typeof req.body === "string"
-    ? (() => { try { return JSON.parse(req.body); } catch { return null; } })()
-    : req.body;
-  const token = typeof body?.sessionToken === "string" ? body.sessionToken.trim() : "";
-  if (token.length < 16 || token.length > 2048 || /[;\r\n]/.test(token)) {
-    return res.status(401).json({ authorized: false, error: "invalid_session_token" });
+  const authorization = String(req.headers.authorization || "");
+  const token = authorization.match(/^Bearer\s+(.+)$/i)?.[1]?.trim() || "";
+  if (!token || token.length > 8192 || /[\r\n]/.test(token)) {
+    return res.status(401).json({ authorized: false, error: "missing_bearer_token" });
   }
 
   try {
-    const cookieValue = encodeURIComponent(token);
-    // Neon Managed Better Auth uses the neon-auth cookie prefix.
-    const cookie = [
-      "neon-auth.session_token=" + cookieValue,
-      "__Secure-neon-auth.session_token=" + cookieValue,
-    ].join("; ");
-
-    const verification = await fetch(AUTH_URL + "/get-session", {
-      method: "GET",
-      headers: {
-        Cookie: cookie,
-        Accept: "application/json",
-        Origin: "https://mualimi-sudani.vercel.app",
-      },
-      redirect: "error",
-      cache: "no-store",
+    // Neon Managed Auth returns a short-lived EdDSA JWT in session.token.
+    // Verify its signature and issuer/audience using Neon's published JWKS.
+    const { payload } = await jwtVerify(token, JWKS, {
+      issuer: AUTH_ISSUER,
+      audience: AUTH_ISSUER,
+      algorithms: ["EdDSA"]
     });
 
-    if (!verification.ok) {
-      return res.status(401).json({ authorized: false, error: "invalid_or_expired_session" });
-    }
+    const userId = String(payload.sub || "");
+    const email = String(payload.email || "").trim().toLowerCase();
 
-    const payload = await verification.json();
-    const user = payload?.user || payload?.data?.user;
-    const session = payload?.session || payload?.data?.session;
-    if (!user || !session) {
-      return res.status(401).json({ authorized: false, error: "session_not_found" });
-    }
-
-    const email = String(user.email || "").trim().toLowerCase();
-    if (user.role !== "admin" || email !== "aloooosh.m.k@gmail.com") {
-      return res.status(403).json({ authorized: false, error: "admin_access_denied" });
+    // Do not trust a role sent by the browser. The verified immutable user ID
+    // and verified JWT email identify the single platform owner.
+    if (userId !== OWNER_USER_ID || email !== OWNER_EMAIL) {
+      return res.status(403).json({ authorized: false, error: "owner_access_denied" });
     }
 
     return res.status(200).json({
       authorized: true,
-      user: { email: user.email, name: user.name || user.email, role: user.role },
+      user: {
+        id: userId,
+        email: OWNER_EMAIL,
+        name: String(payload.name || OWNER_EMAIL),
+        role: "owner"
+      }
     });
-  } catch {
-    return res.status(502).json({ authorized: false, error: "session_verification_unavailable" });
+  } catch (error) {
+    console.error("Neon owner JWT verification failed:", error?.code || error?.name || "verification_error");
+    return res.status(401).json({ authorized: false, error: "invalid_or_expired_neon_token" });
   }
 }
