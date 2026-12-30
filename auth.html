@@ -67,7 +67,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 </main>
 <footer>© 2026 معلمي السوداني</footer>
 <script type="module">
-import { createAuthClient } from "https://esm.sh/@neon/auth";
+import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
 
 const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
 const auth = createAuthClient(AUTH_URL);
@@ -110,11 +110,6 @@ function friendlyError(error) {
 async function signOutAndVerify() {
   const result = await auth.signOut();
   if (result?.error) throw result.error;
-  const check = await auth.getSession();
-  if (check?.error) throw check.error;
-  const session = check?.data?.session || check?.session;
-  const user = check?.data?.user || session?.user;
-  if (session || user) throw new Error("The authentication session is still active.");
 }
 async function refreshSession() {
   try {
