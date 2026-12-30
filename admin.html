@@ -101,7 +101,7 @@ $("resetButton").addEventListener("click",async()=>{
  finally{button.disabled=false;}
 });
 async function signOutAdmin(){
- const buttons=[$("loginLogoutButton"),$("logoutButton")].filter(Boolean);
+ const buttons=[$("logoutButton")].filter(Boolean);
  buttons.forEach(button=>button.disabled=true);
  try{
   await signOutAndVerify();
