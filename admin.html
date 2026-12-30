@@ -8,10 +8,10 @@
 <section id="loginPanel" class="panel">
 <h1>تسجيل دخول المشرف</h1><p class="muted">استخدم حساب Neon Better Auth المعتمد من مدير المنصة. حساب الطالب العادي لا يمنح صلاحية الإدارة.</p>
 <form id="loginForm">
-<div class="field"><label for="email">البريد الإلكتروني</label><input id="email" type="email" autocomplete="username" required></div>
-<div class="field"><label for="password">كلمة المرور</label><input id="password" type="password" autocomplete="current-password" required></div>
-<button class="btn wide" id="loginButton" type="submit">تسجيل الدخول والتحقق من الصلاحية</button>
+<div class="field"><label for="email">البريد الإلكتروني المعتمد</label><input id="email" type="email" autocomplete="email" required placeholder="أدخل بريد المشرف المعتمد"></div>
+<button class="btn wide" id="loginButton" type="submit">إرسال رابط دخول آمن إلى البريد</button>
 </form>
+<p class="muted">لن نرسل كلمة مرور ثابتة عبر البريد. سنرسل رابط دخول مؤقتاً لمرة واحدة، صالحاً لمدة 10 دقائق.</p>
 <div id="message" class="message" role="status" aria-live="polite"></div>
 <p class="muted">إذا لم تكن مشرفاً، أرسل طلب صلاحية من قسم طلبات الانضمام أدناه. لا تنشئ حساباً جديداً بصلاحية إدارية بنفسك.</p>
 <div class="request"><strong>طلب الانضمام إلى فريق الموقع</strong><p class="muted">يُراجع مدير المنصة الطلب ويُنشئ أو يفعّل صلاحية المشرف يدوياً بعد التحقق من الهوية والمسؤوليات.</p><a class="btn alt" href="mailto:aloooosh.m.k@gmail.com?subject=%D8%B7%D9%84%D8%A8%20%D8%B5%D9%84%D8%A7%D8%AD%D9%8A%D8%A9%20%D9%85%D8%B4%D8%B1%D9%81%20-%20%D9%85%D8%B9%D9%84%D9%85%D9%8A%20%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86%D9%8A&body=%D8%A7%D9%84%D8%A7%D8%B3%D9%85%3A%0A%D8%A7%D9%84%D8%A8%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D9%85%D8%B3%D8%AC%D9%84%3A%0A%D8%A7%D9%84%D8%AF%D9%88%D8%B1%20%D8%A7%D9%84%D9%85%D8%B7%D9%84%D9%88%D8%A8%3A%0A%D8%A7%D9%84%D8%B3%D8%A8%D8%A8%3A">إرسال طلب للموافقة</a></div>
@@ -42,34 +42,42 @@ const auth=createAuthClient(AUTH_URL);
 const $=id=>document.getElementById(id);
 function show(text,type="error"){ $("message").textContent=text;$("message").className="message show "+type; }
 function deny(text){$("loginPanel").classList.remove("hidden");$("dashboard").classList.add("hidden");show(text);}
-function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من جلسة Neon Better Auth ودور المشرف عبر نقطة تحقق على الخادم. لا تُنفذ تغييرات إدارية إلا عبر واجهات خادم تتحقق من الصلاحية في كل طلب.";}
-async function check(sessionToken=null){
+function allow(user){$("loginPanel").classList.add("hidden");$("dashboard").classList.remove("hidden");$("adminName").textContent=user.name||user.email;$("accessNote").textContent="تم التحقق من رابط الدخول المؤقت وجلسة Neon ودور المشرف على الخادم.";}
+async function check(){
  try{
-  let token=sessionToken;
-  if(!token){
-   const result=await auth.getSession();
-   if(result?.error)throw result.error;
-   const session=result?.data?.session||result?.session;
-   token=session?.token||session?.sessionToken||result?.data?.token||null;
-  }
-  if(!token){deny("تم تسجيل الدخول، لكن تعذر الحصول على رمز الجلسة للتحقق من صلاحية المشرف. أعد المحاولة.");return;}
+  const result=await auth.getSession();
+  if(result?.error)throw result.error;
+  const session=result?.data?.session||result?.session;
+  const user=result?.data?.user||session?.user;
+  const token=session?.token||session?.sessionToken||result?.data?.token||null;
+  if(!session||!token)return;
   const response=await fetch("/api/admin/verify",{
-   method:"POST",
-   headers:{"Content-Type":"application/json","Accept":"application/json"},
-   credentials:"same-origin",
-   cache:"no-store",
-   body:JSON.stringify({sessionToken:token})
+   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+   credentials:"same-origin",cache:"no-store",body:JSON.stringify({sessionToken:token})
   });
   const verified=await response.json().catch(()=>({}));
-  if(!response.ok||verified.authorized!==true||!verified.user){deny(response.status===403?"الحساب مسجل لكنه لا يملك دور مشرف معتمداً على الخادم.":"تعذر التحقق من جلسة المشرف. تحقق من تفعيل خدمة التحقق ثم أعد تسجيل الدخول.");return;}
-  allow(verified.user);
- }catch(e){console.error("Admin session verification failed",e);deny("فشل التحقق من جلسة المشرف. تحقق من اتصال Neon ثم أعد المحاولة.");}
+  if(!response.ok||verified.authorized!==true||!verified.user){
+   await auth.signOut().catch(()=>{});
+   deny(response.status===403?"هذا الحساب غير مفوض لدخول بوابة المشرفين.":"تعذر التحقق من رابط الدخول. اطلب رابطاً جديداً.");
+   return;
+  }
+  allow(verified.user||user);
+ }catch(e){console.error("Admin session verification failed",e);deny("تعذر التحقق من جلسة المشرف. اطلب رابط دخول جديداً.");}
 }
 $("loginForm").addEventListener("submit",async e=>{
- e.preventDefault();$("loginButton").disabled=true;
- try{const email=$("email").value.trim();const password=$("password").value;const signed=await auth.signIn.email({email,password});if(signed?.error)throw signed.error;const session=signed?.data?.session||signed?.session||null;const token=session?.token||session?.sessionToken||signed?.data?.token||null;await check(token);}
- catch(e){console.error(e);show("فشل تسجيل الدخول. تحقق من البريد وكلمة المرور ثم حاول مرة أخرى.");}
- finally{$("loginButton").disabled=false;}
+ e.preventDefault();const button=$("loginButton");button.disabled=true;
+ try{
+  const email=$("email").value.trim().toLowerCase();
+  const response=await fetch("/api/admin/request-link",{
+   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+   credentials:"same-origin",cache:"no-store",body:JSON.stringify({email})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(response.status===403){show(result.message||"هذا البريد غير مفوض لدخول بوابة المشرفين.");return;}
+  if(!response.ok||result.sent!==true)throw new Error(result.message||"email_send_failed");
+  show("تم طلب إرسال رابط دخول مؤقت إلى البريد المعتمد. افتح الرسالة واضغط الرابط خلال 10 دقائق، ثم ارجع إلى هذه الصفحة.","success");
+ }catch(e){console.error("Admin magic link request failed",e);show("تعذر إرسال رابط الدخول. تحقق من اتصال الخدمة ثم حاول مجدداً.");}
+ finally{button.disabled=false;}
 });
 $("logoutButton").addEventListener("click",async()=>{try{await auth.signOut();location.reload();}catch(e){show("تعذر تسجيل الخروج. حاول مجدداً.");}});
 check();
