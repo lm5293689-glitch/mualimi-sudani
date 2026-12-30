@@ -27,7 +27,7 @@
 <article class="card"><h2>🗓️ الفعاليات والورش</h2><p>إدارة الفعاليات والتسجيلات.</p><a class="btn alt" href="community.html">معاينة المجتمع</a></article>
 <article class="card"><h2>💬 المنتدى والمجتمع</h2><p>مراجعة المشاركات والبلاغات.</p><a class="btn alt" href="community.html#forum">معاينة</a></article>
 <article class="card"><h2>💼 الوظائف والتطوع</h2><p>نشر الفرص وتحديث المواعيد.</p><a class="btn alt" href="career.html">معاينة الفرص</a></article>
-<article class="card"><h2>📢 الإعلانات الرسمية</h2><p>إدارة الإعلانات والمصادر والتواريخ.</p><a class="btn alt" href="community.html#official">معاينة</a></article>
+<article class="card"><h2>📢 إعلانات المجلس الطبي ووزارة الصحة الرسمية</h2><p>إدارة الإعلانات والمصادر والتواريخ.</p><a class="btn alt" href="community.html#official">معاينة</a></article>
 <article class="card"><h2>💳 الخطط والمدفوعات</h2><p>مراجعة الخطط والاشتراكات والمدفوعات.</p><a class="btn alt" href="plans.html">معاينة الاشتراكات</a></article>
 <article class="card"><h2>🏷️ عروض التخفيضات</h2><p>إدارة الخصومات وفتراتها.</p><a class="btn alt" href="offers.html">معاينة العروض</a></article>
 <article class="card"><h2>🎓 الزمالات الطبية</h2><p>إدارة مسارات USMLE وMRCP وMRCS وMRCOG.</p><a class="btn alt" href="fellowships.html">فتح الزمالات</a></article>
@@ -49,11 +49,10 @@ async function check(){
   if(result?.error)throw result.error;
   const session=result?.data?.session||result?.session;
   const user=result?.data?.user||session?.user;
-  const token=session?.token||session?.sessionToken||result?.data?.token||null;
-  if(!session||!token)return;
+  if(!session)return;
   const response=await fetch("/api/admin/verify",{
    method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-   credentials:"same-origin",cache:"no-store",body:JSON.stringify({sessionToken:token})
+   credentials:"same-origin",cache:"no-store",body:JSON.stringify({})
   });
   const verified=await response.json().catch(()=>({}));
   if(!response.ok||verified.authorized!==true||!verified.user){
