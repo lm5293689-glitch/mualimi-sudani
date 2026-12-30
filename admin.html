@@ -62,8 +62,8 @@ async function check(){
   const token=session.token;
   if(typeof token!=="string"||token.length<16){deny("تم تسجيل الدخول لكن لم تُستخرج جلسة صالحة للتحقق. سجّل الخروج ثم أعد المحاولة.");return;}
   const response=await fetch("/api/admin/verify",{
-   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-   credentials:"same-origin",cache:"no-store",body:JSON.stringify({sessionToken:token})
+   method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json","Authorization":"Bearer "+token},
+   credentials:"same-origin",cache:"no-store"
   });
   const verified=await response.json().catch(()=>({}));
   if(!response.ok||verified.authorized!==true||!verified.user){
