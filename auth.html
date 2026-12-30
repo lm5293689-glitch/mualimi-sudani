@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:Arial,Tahoma,sans-serif;background:#f3f7fb;color:#19324b;display:flex;flex-direction:column}
 header{background:#073b68;color:#fff;padding:17px 6%;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-header a{color:#fff;text-decoration:none}
+header a{color:#fff;text-decoration:none}.header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.header-logout{border:1px solid #ffffff88;background:#ffffff18;color:#fff;border-radius:8px;padding:8px 12px;font-weight:bold;cursor:pointer}
 .logo{font-size:21px;font-weight:bold}
 main{width:min(460px,calc(100% - 28px));margin:42px auto;flex:1}
 .panel{background:#fff;border:1px solid #e2eaf0;border-radius:16px;padding:26px;box-shadow:0 8px 28px #173b5812}
@@ -35,7 +35,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="logo">🎓 معلمي السوداني</div><a href="index.html">العودة للرئيسية ←</a></header>
+<header><div class="logo">🎓 معلمي السوداني</div><div class="header-actions"><button type="button" class="header-logout" id="headerLogoutButton">تسجيل الخروج</button><a href="index.html">العودة للرئيسية ←</a></div></header>
 <main>
 <section class="panel">
 <h1>حساب الطالب</h1>
@@ -60,7 +60,7 @@ footer{text-align:center;padding:20px;color:#718096;font-size:13px}
 <div id="accountBox" class="account">
 <strong>أنت مسجل الدخول حالياً.</strong>
 <div id="accountEmail"></div>
-<button type="button" id="logoutButton">تسجيل الخروج</button>
+<button type="button" id="studentAccountLogoutButton">تسجيل الخروج</button>
 </div>
 <p class="small">تتم إدارة كلمات المرور والجلسات عبر Neon Better Auth. لا تشارك كلمة المرور مع أي شخص.</p>
 </section>
@@ -122,6 +122,24 @@ async function refreshSession() {
     console.error("Session check failed", error);
   }
 }
+document.getElementById("headerLogoutButton").addEventListener("click", async () => {
+  const button = document.getElementById("headerLogoutButton");
+  button.disabled = true;
+  try {
+    await auth.signOut();
+    accountBox.style.display = "none";
+    form.style.display = "block";
+    document.querySelector(".tabs").style.display = "grid";
+    document.getElementById("password").value = "";
+    showMessage("تم تسجيل الخروج بنجاح.", "success");
+  } catch (error) {
+    console.error("Header sign-out failed", error);
+    showMessage("تعذر تسجيل الخروج. تحقق من الاتصال ثم حاول مجدداً.");
+  } finally {
+    button.disabled = false;
+  }
+});
+
 forgotPasswordButton.addEventListener("click", async () => {
   const email = document.getElementById("email").value.trim();
   if (!email) {
@@ -177,7 +195,7 @@ form.addEventListener("submit", async (event) => {
     submitButton.disabled = false;
   }
 });
-document.getElementById("logoutButton").addEventListener("click", async () => {
+document.getElementById("studentAccountLogoutButton").addEventListener("click", async () => {
   try {
     await auth.signOut();
     accountBox.style.display = "none";
