@@ -1,4 +1,4 @@
-const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neonatech.com/neondb/auth";
+const AUTH_URL = "https://ep-nameless-leaf-bo7uny6x.neonauth.c-11.us-east-2.aws.neon.tech/neondb/auth";
 const ALLOWED_ADMIN = "aloooosh.m.k@gmail.com";
 const APP_ORIGIN = "https://mualimi-sudani.pages.dev";
 
