@@ -44,3 +44,11 @@ test("first-login, moderation, and private study-buddy routes remain present", (
   assert.match(api, /b\.is_visible = true/);
   assert.doesNotMatch(api, /SELECT[\s\S]{0,200}email[\s\S]{0,100}FROM public\.study_buddy_profiles/);
 });
+
+
+test("Neon function source is a directory with a discoverable Node entrypoint", async () => {
+  const config = await readFile(new URL("../neon.ts", import.meta.url), "utf8");
+  assert.match(config, /source:\s*"src"/);
+  assert.match(config, /runtime:\s*"nodejs24"/);
+  assert.match(api, /export default \{/);
+});
