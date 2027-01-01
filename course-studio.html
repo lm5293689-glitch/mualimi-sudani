@@ -109,7 +109,7 @@ return "أنت وكيل متخصص ضمن منصة معلمي السوداني �
 }
 $("build").onclick=()=>{$("prompt").value=makePrompt();$("promptTitle").textContent="تعليمات "+roles[selected].title;};
 async function copyText(value){if(!value){alert("لا يوجد نص لنسخه.");return;}try{await navigator.clipboard.writeText(value);alert("تم النسخ.");}catch{const t=document.createElement("textarea");t.value=value;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();alert("تم النسخ.");}}
-function saveText(value,name){if(!value){alert("لا يوجد نص لتنزيله.");return;}const a=document.createElement("a"),u=URL.createObjectURL(new Blob([value],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u);}
+function saveText(value,name){if(!value){alert("لا يوجد نص لتنزيله.");return;}const a=document.createElement("a"),u=URL.createObjectURL(new Blob([value],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $("copy").onclick=() => copyText($("prompt").value);
 $("download").onclick=()=>saveText($("prompt").value,"mualimi-agent-prompt.txt");
 $("copyResult").onclick=()=>copyText($("result").value);
