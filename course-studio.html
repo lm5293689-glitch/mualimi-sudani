@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#073b68">
+<title>استوديو الكورسات الطبية | معلمي السوداني</title>
+<style>
+:root{--navy:#073b68;--teal:#087e91;--ink:#19324b;--muted:#68798a;--line:#e1e9ef;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif;line-height:1.8}
+header{background:var(--navy);color:#fff;padding:14px max(16px,calc((100% - 1120px)/2));display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header a{color:#fff;text-decoration:none}.wrap{max-width:1120px;margin:auto;padding:22px 15px}
+.hero{background:linear-gradient(120deg,var(--navy),var(--teal));color:#fff;border-radius:17px;padding:22px;margin-bottom:18px}.hero h1{margin:0 0 5px}.hero p{margin:0}
+.layout{display:grid;grid-template-columns: minmax(260px, .85fr) minmax(0,1.5fr);gap:16px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:15px}
+h2{font-size:18px;color:var(--navy);margin:0 0 12px}h3{font-size:15px;margin:0 0 6px;color:var(--navy)}
+label{display:block;font-weight:bold;font-size:13px;margin:10px 0 4px}
+input,select,textarea{width:100%;border:1px solid #cedbe5;border-radius:9px;padding:10px;font:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:105px;resize:vertical}.small{font-size:12px;color:var(--muted)}
+button,.linkbtn{border:0;border-radius:9px;padding:10px 13px;background:var(--teal);color:#fff;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#e8f4f7;color:var(--navy);border:1px solid #d5e7ed}button:focus,input:focus,textarea:focus,select:focus{outline:2px solid #68b9c4;outline-offset:1px}
+.agents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.agent{border:1px solid var(--line);border-radius:11px;padding:12px;background:#fff;text-align:right;color:var(--ink);width:100%}.agent[aria-pressed=true]{border:2px solid var(--teal);background:#f0fafb}.agent span{display:block;font-size:12px;color:var(--muted);font-weight:normal}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.output{min-height:220px;font-family:Arial,Tahoma,sans-serif;direction:rtl}
+.notice{background:#fff5df;border:1px solid #f0dfb8;color:#76551b;padding:12px;border-radius:10px;font-size:13px;margin-top:12px}
+.tag{display:inline-block;background:#e8f4f7;color:var(--navy);border-radius:30px;padding:2px 9px;font-size:11px;margin:2px}
+footer{text-align:center;color:var(--muted);padding:20px;font-size:12px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.agents{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:14px 10px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><strong>🎓 معلمي السوداني · استوديو الكورسات</strong><a href="index.html">العودة للرئيسية ←</a></header>
+<main class="wrap">
+<section class="hero"><h1>استوديو إنتاج المحاضرات الطبية</h1><p>سير عمل مجاني لإعداد المحتوى الطبي، الشرائح، النص الصوتي، الفيديو، والاختبارات — مع مراجعة بشرية قبل النشر.</p></section>
+<div class="layout">
+<section>
+<div class="panel">
+<h2>بيانات الكورس</h2>
+<label for="course">اسم المادة / الكورس</label><input id="course" placeholder="مثال: Renal Pathology">
+<label for="topic">موضوع المحاضرة</label><input id="topic" placeholder="مثال: Congenital and Cystic Kidney Diseases">
+<label for="level">المستوى الدراسي</label><select id="level"><option>Preclinical - السنوات 1–3</option><option>Clinical Clerkship</option><option>الزمالات والامتحانات المهنية</option><option>مراجعة عامة للخريجين</option></select>
+<label for="language">لغة الشرح</label><select id="language"><option>عربي سوداني واضح مع المصطلحات الطبية الإنجليزية</option><option>العربية الفصحى مع المصطلحات الطبية الإنجليزية</option><option>English medical teaching</option></select>
+<label for="sources">المراجع / النص المصدر (الصق مقتطفات أو اكتب أسماء المراجع والطبعات)</label><textarea id="sources" placeholder="ضع النص أو المراجع التي تريد الالتزام بها. لا تضع بيانات مرضى أو معلومات شخصية."></textarea>
+<label for="objectives">أهداف التعلم (اختياري)</label><textarea id="objectives" placeholder="ما الذي ينبغي أن يفهمه الطالب أو يستطيع فعله بعد المحاضرة؟"></textarea>
+<p class="small">لا تنشئ الاستوديو محتوى طبياً من تلقاء نفسه ولا يختلق مراجع. ألصق مصادرك أولاً ليعمل الوكيل ضمنها.</p>
+</div>
+<div class="panel">
+<h2>الوكلاء المتخصصون</h2>
+<div class="agents" id="agents">
+<button class="agent" data-agent="planner" aria-pressed="true">🧭 مخطط الكورس<span>الهيكل والأهداف وتسلسل المحاضرات</span></button>
+<button class="agent" data-agent="evidence" aria-pressed="false">📚 وكيل المصادر<span>استخراج الأدلة وتدقيق المراجع</span></button>
+<button class="agent" data-agent="lecturer" aria-pressed="false">🎓 كاتب المحاضرة<span>شرح متدرج وسيناريو كامل</span></button>
+<button class="agent" data-agent="slides" aria-pressed="false">🖥️ مصمم الشرائح<span>شرائح وملاحظات المحاضر</span></button>
+<button class="agent" data-agent="voice" aria-pressed="false">🎙️ مهندس الصوت<span>تهيئة النطق وتقسيم التعليق</span></button>
+<button class="agent" data-agent="video" aria-pressed="false">🎬 مخرج الفيديو<span>Storyboard وخطة إنتاج مجانية</span></button>
+<button class="agent" data-agent="assessment" aria-pressed="false">🧪 وكيل التقييم<span>MCQs وOSCE مع الإجابات</span></button>
+<button class="agent" data-agent="qa" aria-pressed="false">🛡️ المراجع الطبي<span>مراجعة السلامة والاتساق والنواقص</span></button>
+</div>
+<div class="actions"><button id="build">إنشاء تعليمات الوكيل</button><button class="secondary" id="openai">فتح Google AI Studio</button></div>
+<p class="small">اختر وكيلاً ثم أنشئ تعليماته، وانسخها إلى Google AI Studio ضمن الاستخدام المجاني المتاح لحسابك. لا يوجد اتصال API تلقائي في هذه النسخة.</p>
+</div>
+</section>
+<section>
+<div class="panel">
+<h2 id="promptTitle">تعليمات الوكيل</h2>
+<textarea class="output" id="prompt" readonly placeholder="ستظهر هنا تعليمات الوكيل بعد الضغط على إنشاء تعليمات الوكيل."></textarea>
+<div class="actions"><button id="copy">نسخ التعليمات</button><button class="secondary" id="download">تنزيل ملف التعليمات</button></div>
+</div>
+<div class="panel">
+<h2>مخرجات الوكيل / سجل العمل</h2>
+<p class="small">بعد تشغيل التعليمات في AI Studio، الصق النتيجة هنا للاحتفاظ بها مؤقتاً في هذه الصفحة، ثم انتقل إلى الوكيل التالي.</p>
+<textarea id="result" placeholder="الصق مخرجات الوكيل هنا..."></textarea>
+<div class="actions"><button id="copyResult">نسخ المخرجات</button><button class="secondary" id="downloadResult">تنزيل المخرجات</button></div>
+</div>
+<div class="panel">
+<h2>مسار الإنتاج المقترح</h2>
+<p><span class="tag">1 · مصادر</span><span class="tag">2 · أهداف</span><span class="tag">3 · محاضرة</span><span class="tag">4 · شرائح</span><span class="tag">5 · صوت</span><span class="tag">6 · فيديو</span><span class="tag">7 · MCQs/OSCE</span><span class="tag">8 · مراجعة</span></p>
+<div class="notice"><b>بوابة النشر:</b> لا تنشر أي مادة قبل مراجعة المراجع، ودقة المعلومات الطبية، وحقوق الصور والملفات، وموافقة المحرر المسؤول. لا يُستخدم المحتوى لتشخيص أو علاج المرضى.</div>
+</div>
+<div class="panel">
+<h2>خيارات مجانية موثقة</h2>
+<ul>
+<li><b>التعليق السوداني:</b> نموذج Sudanese Chatterbox مفتوح المصدر بترخيص MIT؛ يحتاج بيئة Python وGPU، لذلك لا نعد بتشغيله محلياً على الهاتف.</li>
+<li><b>بديل توليد الفيديو:</b> تركيب الشرائح والرسومات والتعليق والترجمة باستخدام أدوات مجانية مثل FFmpeg بدلاً من توليد مشاهد Veo المدفوعة.</li>
+<li><b>Google AI Studio:</b> لتشغيل النماذج النصية ضمن حدود الاستخدام المجاني المتاحة؛ هذه الصفحة لا ترسل إليه بيانات تلقائياً.</li>
+</ul>
+<p class="small"><a href="https://aistudio.google.com/" target="_blank" rel="noopener">Google AI Studio</a> · <a href="https://huggingface.co/MuntasirElagami/sudanese-chatterbox" target="_blank" rel="noopener">Sudanese Chatterbox</a> · <a href="https://ffmpeg.org/" target="_blank" rel="noopener">FFmpeg</a></p>
+</div>
+</section>
+</div>
+</main>
+<footer>معلمي السوداني · أدوات إعداد تعليمية أولية · لا يوجد اتصال مدفوع أو إرسال تلقائي للبيانات</footer>
+<script>
+const roles={
+planner:{title:"مخطط الكورس",goal:"أنشئ خريطة كورس منظمة: الوحدات، المحاضرات، الأهداف القابلة للقياس، المتطلبات السابقة، والوقت المقترح. ميّز ما يحتاج اعتماداً من المنهج الرسمي."},
+evidence:{title:"وكيل المصادر والأدلة",goal:"استخرج الادعاءات العلمية من النصوص المرفقة واربط كل ادعاء بالمصدر والصفحة إن توفرت. أنشئ قائمة مراجع قابلة للتحقق، وحدد التناقضات والبيانات الناقصة. لا تخترع DOI أو صفحات أو مراجع. إذا لم تتوفر مصادر كافية فاكتب غير متحقق."},
+lecturer:{title:"كاتب المحاضرة الطبية",goal:"اكتب سيناريو محاضرة متكاملة بمقدمة وأهداف وشرح متدرج وأمثلة تعليمية وخلاصة. استخدم اللغة المختارة، واحتفظ بالمصطلحات الطبية الإنجليزية بين قوسين. التزم بالمصادر المقدمة ولا تضف حقائق غير مسندة."},
+slides:{title:"مصمم الشرائح",goal:"حوّل السيناريو إلى شرائح تعليمية مختصرة: عنوان، 3–5 نقاط، اقتراح رسم أو مخطط أصلي، وملاحظات المحاضر. لا تضع فقرات طويلة على الشرائح ولا تنسخ رسومات محمية."},
+voice:{title:"مهندس النص الصوتي",goal:"هيّئ نص التعليق الصوتي للقراءة الطبيعية: جمل قصيرة، علامات توقف، نطق المصطلحات الإنجليزية، وقائمة كلمات صعبة مع تهجئة صوتية مقترحة. قسّم النص إلى مقاطع 30–60 ثانية مع ترقيمها. لا تدّع أنك أنشأت ملفاً صوتياً."},
+video:{title:"مخرج الفيديو التعليمي",goal:"أنشئ storyboard زمنيّاً يطابق الشرائح والسيناريو: المشهد، النص الظاهر، الرسم المطلوب، حركة بسيطة، وموضع التعليق. صمم الفيديو ليُركّب بأدوات مجانية محلية؛ لا تقترح Veo أو خدمات تتطلب بطاقة أو رصيداً مدفوعاً."},
+assessment:{title:"وكيل التقييم",goal:"أنشئ 10 MCQs من مصادر الدرس بمستويات معرفية متدرجة، مع 5 خيارات عند الملاءمة، الإجابة الصحيحة، تفسير مختصر، ومرجع. أضف 2 محطات OSCE عند ملاءمة الموضوع مع checklist وعناصر التقييم. لا تخترع إرشادات سريرية."},
+qa:{title:"المراجع الطبي وضبط الجودة",goal:"راجع كل مخرج بحثاً عن أخطاء علمية، تناقضات، ادعاءات بلا مصادر، خلط بين الممارسة المحلية والإرشادات العالمية، لغة غير دقيقة، مخاطر سريرية، ومشكلات حقوق نشر. أخرج جدول: الملاحظة، الخطورة، الدليل، والتعديل المقترح. لا تعتمد المحتوى للنشر؛ اترك قرار الاعتماد للمحرر البشري."}
+};
+let selected="planner";
+const $=id=>document.getElementById(id);
+document.querySelectorAll("[data-agent]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.agent;document.querySelectorAll("[data-agent]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));$("promptTitle").textContent="تعليمات "+roles[selected].title;}));
+function makePrompt(){
+const role=roles[selected],course=$("course").value.trim()||"[اسم المادة]",topic=$("topic").value.trim()||"[موضوع المحاضرة]",level=$("level").value,language=$("language").value,sources=$("sources").value.trim()||"لم تُرفق مصادر؛ اطلبها قبل تقديم معلومات طبية تفصيلية.",objectives=$("objectives").value.trim()||"استخرج أهدافاً مقترحة من المصادر وعلّمها بأنها مقترحة.";
+return "أنت وكيل متخصص ضمن منصة معلمي السوداني لإنتاج محتوى تعليم طبي.\n\nالدور: "+role.title+"\nالمهمة: "+role.goal+"\n\nبيانات المهمة:\nالمادة: "+course+"\nالموضوع: "+topic+"\nالمستوى: "+level+"\nلغة الشرح: "+language+"\nالأهداف: "+objectives+"\n\nالمصادر التي يجب الالتزام بها:\n"+sources+"\n\nقواعد إلزامية:\n1) لا تختلق مراجع أو DOI أو أرقام صفحات أو نتائج أو توصيات طبية.\n2) افصل بوضوح بين ما تدعمه المصادر وما هو اقتراح أو استنتاج.\n3) عند نقص المصدر أو وجود تعارض، اذكر ذلك ولا تملأ الفراغ بالتخمين.\n4) لا تقدم تشخيصاً أو خطة علاج لمريض حقيقي.\n5) استخدم تنسيقاً واضحاً قابلاً للتحرير، وأضف قائمة تحقق بالنواقص في النهاية.\n6) لا تستخدم صوراً أو نصوصاً محمية بحقوق نشر دون إذن.\n\nابدأ بإخراج المهمة المطلوبة فقط، ثم اذكر ما يحتاج مراجعة بشرية.";
+}
+$("build").onclick=()=>{$("prompt").value=makePrompt();$("promptTitle").textContent="تعليمات "+roles[selected].title;};
+async function copyText(value){if(!value){alert("لا يوجد نص لنسخه.");return;}try{await navigator.clipboard.writeText(value);alert("تم النسخ.");}catch{const t=document.createElement("textarea");t.value=value;document.body.appendChild(t);t.select();document.execCommand("copy");t.remove();alert("تم النسخ.");}}
+function saveText(value,name){if(!value){alert("لا يوجد نص لتنزيله.");return;}const a=document.createElement("a"),u=URL.createObjectURL(new Blob([value],{type:"text/plain;charset=utf-8"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+$("copy").onclick=() => copyText($("prompt").value);
+$("download").onclick=()=>saveText($("prompt").value,"mualimi-agent-prompt.txt");
+$("copyResult").onclick=()=>copyText($("result").value);
+$("downloadResult").onclick=()=>saveText($("result").value,"mualimi-agent-output.txt");
+$("openai").onclick=()=>{if(!$("prompt").value)$("prompt").value=makePrompt();window.open("https://aistudio.google.com/","_blank","noopener");};
+</script>
+</body></html>
