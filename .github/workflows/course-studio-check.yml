@@ -1,0 +1,20 @@
+name: Course studio checks
+
+on:
+  push:
+    branches:
+      - test/course-studio-static-validation
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  static-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate course studio HTML and inline JavaScript
+        run: node --test tests/course-studio.test.mjs
